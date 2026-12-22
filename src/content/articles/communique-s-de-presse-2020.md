@@ -9,7 +9,7 @@ category: Communiqués de presse
 
 #### 46 vignerons ont fait découvrir leurs vins à environ 600 amateurs.
 
-[Voir la **liste des participants**](https://bouffonsbios.org/2020/01/27/vignerons-participant-en-2020/)
+[Voir la **liste des participants**](/articles/vignerons-participant-en-2020/)
 
 ###### **Apprenant le 13 mars à 16 heures que le préfet de Seine-Saint-Denis interdisait l'ensemble des manifestations prévues dans la halle Duffriche, les Bouffons Bios se sont repliés avec l'accord de la municipalité (et la participation active des agents) sur la halle du marché de la Croix de Chavaux.**
 
@@ -35,7 +35,7 @@ Merci à tous ceux qui ont permis que ce marché se tienne et
 
 **D'ailleurs, avec 67 vignerons,**
 **LE 18ÈME MARCHÉ AUX VINS BIO DE MONTREUIL S’ANNONCE UN GRAND MILLESIME**
-[Voir la **liste des participants**](https://bouffonsbios.org/2020/01/27/vignerons-participant-en-2020/)
+[Voir la **liste des participants**](/articles/vignerons-participant-en-2020/)
 
 Le 18ème Marché aux vins bios de Montreuil se tiendra le samedi 14 mars 2020, de 10h à 19h au Palais des Congrès Paris-Est – Marcel Duffriche (Ligne 9, métro Robespierre).
 

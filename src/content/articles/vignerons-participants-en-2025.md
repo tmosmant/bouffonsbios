@@ -3,6 +3,7 @@ slug: vignerons-participants-en-2025
 title: Vignerons participants en 2025
 date: 2025-03-30
 category: Nos vignerons
+excerpt: Retrouvez les domaines de la 20ᵉ édition du marché des vins bio de Montreuil, organisée le 10 mai 2025 à la Croix de Chavaux.
 ---
 
 Participeront à l'édition 2025 du marché des vins bio de Montreuil (liste en devenir) :
