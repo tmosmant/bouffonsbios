@@ -27,13 +27,9 @@ npm run dev
 - Site : <http://localhost:4321>
 - Admin : <http://localhost:4321/admin/> — avec `local_backend: true` dans `public/admin/config.yml`, prévoir le [mode local Decap](https://decapcms.org/docs/working-with-a-local-git-repository/) si tu édites le dépôt Git depuis ta machine.
 
-### Carte Mapbox (plan d’accès)
+### Plan d’accès
 
-La page `/plan-dacces/` utilise [Mapbox GL JS](https://docs.mapbox.com/mapbox-gl-js/) (style hébergé sur ton compte Mapbox).
-
-- **En local** : copier `.env.example` vers `.env` et renseigner `PUBLIC_MAPBOX_ACCESS_TOKEN=pk.…`
-- **Sur le Worker `bouffonsbios`** : ajouter la même variable dans Cloudflare (*Workers* → *bouffonsbios* → *Settings* → *Variables and Secrets*). La page est rendue côté serveur : le jeton doit être présent **sur le Worker**, pas seulement au build CI.
-- Restreindre le jeton par URL dans [Mapbox Account](https://account.mapbox.com/).
+Le plan est un dessin SVG (`src/components/MarketMap.astro`), affiché sur `/contact/` et `/plan-dacces/`. Les rues et les bâtiments viennent d’OpenStreetMap : `node scripts/plan-marche.mjs` régénère `src/data/plan-marche.json` si le quartier change. Il n’y a ni jeton ni service de carte à configurer.
 
 ## Déploiement
 
@@ -55,8 +51,6 @@ En production, le déploiement est déclenché **sur Cloudflare** à chaque push
 
 Active aussi **Build cache** (*Settings* → *Build* → *Build cache*) pour réutiliser le cache npm (`.npm`) et le cache Astro (`.astro`).
 
-**Variables de build** (même écran, *Build variables* / secrets de build) : ajouter `PUBLIC_MAPBOX_ACCESS_TOKEN` si le build en a besoin. En runtime, la carte utilise surtout la variable **sur le Worker** (voir section Mapbox ci-dessus).
-
 Cloudflare fournit en général un **API token** dédié aux builds ; tu n’as pas besoin de `CLOUDFLARE_API_TOKEN` côté GitHub.
 
 ### Worker OAuth Decap (`bouffonsbios-oauth`)
@@ -76,8 +70,6 @@ Ainsi un push sur `main` met à jour les deux workers. Si tu préfères ne dépl
 npm run deploy              # site (build + wrangler à la racine)
 npm run deploy:oauth        # worker OAuth seul
 ```
-
-En local (`wrangler dev`), copier [`.dev.vars.example`](.dev.vars.example) vers `.dev.vars` (ignoré par Git) pour `PUBLIC_MAPBOX_ACCESS_TOKEN`.
 
 ## Infra Cloudflare
 

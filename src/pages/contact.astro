@@ -1,6 +1,7 @@
 ---
 import { getEntry } from 'astro:content';
 import { marked } from 'marked';
+import MarketMap from '../components/MarketMap.astro';
 import Layout from '../layouts/Layout.astro';
 
 const entry = await getEntry('contact', 'page');
@@ -32,6 +33,12 @@ const telHref = `tel:${c.phoneTel.replace(/\s/g, '')}`;
 
 	{c.footnote?.trim() && <p class="note">{c.footnote}</p>}
 
+	<section aria-labelledby="contact-plan">
+		<h2 id="contact-plan">Où nous trouver</h2>
+		<p>Halle du marché, place du marché Croix de Chavaux, 93100 Montreuil</p>
+		<MarketMap />
+	</section>
+
 	{
 		c.asideLinks.length > 0 && (
 			<section aria-labelledby="contact-liens">
@@ -52,38 +59,37 @@ const telHref = `tel:${c.phoneTel.replace(/\s/g, '')}`;
 <style>
 	.lead {
 		max-width: 56ch;
-		margin-block: 1.5rem 2.5rem;
+		margin-block: 1.5rem 3rem;
 		font-size: 1.2rem;
 	}
 
+	/* Deux lignes de lettrage, comme en bas d'une affiche */
 	.ways {
-		display: grid;
-		gap: 1rem;
+		border-bottom: 3px solid var(--ink);
 	}
 
 	.ways a {
 		display: grid;
-		gap: 0.5rem;
-		padding: clamp(1.5rem, 4vw, 2.5rem);
-		border-radius: 0.4rem;
-		background: var(--yellow);
+		gap: 0.25rem 2rem;
+		padding-block: clamp(1.25rem, 3vw, 2rem);
+		border-top: 3px solid var(--ink);
 		color: var(--ink);
 		text-decoration: none;
-	}
-
-	.ways a + a {
-		background: var(--green);
-		color: var(--paper);
+		transition: background-color 0.18s;
 	}
 
 	.ways strong {
-		font: 900 clamp(1.6rem, 6.6vw, 2.75rem) / 1.05 var(--font-display);
-		overflow-wrap: anywhere;
+		color: var(--red);
+		font: 900 clamp(1.75rem, 8.2vw, 4.5rem) / 1 var(--font-display);
+		white-space: nowrap;
 	}
 
-	.ways a:hover strong {
-		text-decoration: underline;
-		text-decoration-thickness: 3px;
+	.ways a + a strong {
+		color: var(--green);
+	}
+
+	.ways a:hover {
+		background: var(--yellow);
 	}
 
 	.note {
@@ -93,11 +99,15 @@ const telHref = `tel:${c.phoneTel.replace(/\s/g, '')}`;
 	}
 
 	section {
-		margin-top: 3.5rem;
+		margin-top: var(--section);
 	}
 
 	h2 {
-		font-size: 2rem;
+		font-size: clamp(2rem, 5vw, 3rem);
+	}
+
+	section > p {
+		margin: 0.75rem 0 1.5rem;
 	}
 
 	ul {
@@ -119,8 +129,9 @@ const telHref = `tel:${c.phoneTel.replace(/\s/g, '')}`;
 	}
 
 	@media (min-width: 56rem) {
-		.ways {
-			grid-template-columns: 1.35fr 1fr;
+		.ways a {
+			grid-template-columns: 8rem 1fr auto;
+			align-items: baseline;
 		}
 	}
 </style>

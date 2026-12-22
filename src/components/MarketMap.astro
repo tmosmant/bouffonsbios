@@ -1,0 +1,296 @@
+---
+/** Plan du quartier dessiné dans l'esprit des affiches. Tracés : scripts/plan-marche.mjs. */
+import plan from '../data/plan-marche.json';
+
+const EXITS = [
+	{ n: 1, x: 672, y: 470 },
+	{ n: 2, x: 697, y: 386 },
+	{ n: 3, x: 738, y: 278 },
+	{ n: 4, x: 924, y: 462 },
+];
+
+/** Couleurs RATP, comme dans TransitBadges. */
+const BUSES = [
+	{ n: '102', x: 640, y: 366, bg: '#ffce00', fg: '#25303b' },
+	{ n: '127', x: 850, y: 506, bg: '#f28e42', fg: '#25303b' },
+	{ n: '122', x: 955, y: 180, bg: '#ceadd2', fg: '#25303b' },
+	{ n: '115', x: 1036, y: 268, bg: '#00814f', fg: '#ffffff' },
+	{ n: '122', x: 1089, y: 268, bg: '#ceadd2', fg: '#25303b' },
+];
+
+const DIRECTIONS =
+	'https://www.google.com/maps/dir/?api=1&destination=48.85796,2.43373&travelmode=transit';
+const OSM = 'https://www.openstreetmap.org/?mlat=48.85796&mlon=2.43373#map=18/48.85796/2.43373';
+---
+
+<figure class="plan">
+	<svg
+		viewBox={`0 0 ${plan.width} ${plan.height}`}
+		preserveAspectRatio="xMidYMid slice"
+		role="img"
+		aria-label="Plan du quartier : la halle du marché se trouve entre la rue de Paris et le boulevard de Chanzy. La sortie 5 du métro Croix de Chavaux, ligne 9, débouche au pied de la halle."
+	>
+		<g aria-hidden="true">
+			<path class="park" d={plan.parks}></path>
+			<path class="building" d={plan.buildings}></path>
+			<path class="lane casing" d={plan.lanes}></path>
+			<path class="street casing" d={plan.streets}></path>
+			<path class="avenue casing" d={plan.avenues}></path>
+			<path class="lane" d={plan.lanes}></path>
+			<path class="street" d={plan.streets}></path>
+			<path class="avenue" d={plan.avenues}></path>
+
+			<defs>
+				<path id="plan-paris" d="M0,608L160,565L354,512L676,423"></path>
+				<path id="plan-chanzy" d="M62,280L113,283L258,293L334,299L412,307L472,316L584,334L700,355"></path>
+				<path id="plan-resistance" d="M858,335L872,284L887,190L907,125L938,0"></path>
+				<path id="plan-rouget" d="M948,320L1009,238L1140,72"></path>
+				<path id="plan-kleber" d="M800,770L815,736L849,626L875,553"></path>
+			</defs>
+			<g class="road-name">
+				<text dy="7"><textPath href="#plan-paris" startOffset="74%">Rue de Paris</textPath></text>
+				<text dy="7"><textPath href="#plan-chanzy" startOffset="73%">Bd de Chanzy</textPath></text>
+				<text dy="7"><textPath href="#plan-resistance" startOffset="50%">Av. de la Résistance</textPath></text>
+				<text dy="6" class="small"><textPath href="#plan-rouget" startOffset="61%">Bd Rouget-de-Lisle</textPath></text>
+				<text dy="6" class="small"><textPath href="#plan-kleber" startOffset="45%">Rue Kléber</textPath></text>
+			</g>
+
+			<path class="market" d={plan.market}></path>
+
+			{
+				BUSES.map((b) => (
+					<g class="bus" transform={`translate(${b.x} ${b.y})`}>
+						<rect x="-25" y="-15" width="50" height="30" rx="6" fill={b.bg} />
+						<text y="7" fill={b.fg}>
+							{b.n}
+						</text>
+					</g>
+				))
+			}
+			{
+				EXITS.map((e) => (
+					<g class="exit" transform={`translate(${e.x} ${e.y})`}>
+						<rect x="-15" y="-15" width="30" height="30" rx="6" />
+						<text y="7.5">{e.n}</text>
+					</g>
+				))
+			}
+
+			<g class="metro" transform="translate(790 401)">
+				<path d="M0,-24H58a24,24 0 0 1 0,48H0z" fill="#cec92a"></path>
+				<path d="M4,-24H-30a24,24 0 0 0 0,48H4z" fill="#003189"></path>
+				<text x="-22" y="11" fill="#ffffff">M</text>
+				<text x="38" y="11">9</text>
+				<g class="chip" transform="translate(2 50)">
+					<rect x="-92" y="-18" width="184" height="36" rx="6"></rect>
+					<text y="8">Croix de Chavaux</text>
+				</g>
+			</g>
+
+			<g class="exit exit--main" transform="translate(326 512)">
+				<rect x="-62" y="-22" width="124" height="44" rx="8"></rect>
+				<text y="10">Sortie 5</text>
+			</g>
+
+			<g class="sign" transform="translate(408 392) rotate(-4)">
+				<path class="stick" d="M-6,0V-150H6V0z"></path>
+				<rect x="-140" y="-262" width="280" height="122" rx="4"></rect>
+				<text class="sign-title" y="-206">C’est ici !</text>
+				<text class="sign-sub" y="-164">Halle du marché</text>
+			</g>
+		</g>
+	</svg>
+
+	<figcaption>
+		<a class="btn btn--solid" href={DIRECTIONS} rel="noopener noreferrer">Calculer mon itinéraire</a>
+		<a href={OSM} rel="noopener noreferrer">Voir sur OpenStreetMap</a>
+		<small>
+			Fond de plan © <a href="https://www.openstreetmap.org/copyright" rel="noopener noreferrer"
+				>contributeurs OpenStreetMap</a
+			>
+		</small>
+	</figcaption>
+</figure>
+
+<style>
+	.plan {
+		margin: 0;
+	}
+
+	svg {
+		display: block;
+		width: 100%;
+		aspect-ratio: 1120 / 790;
+		border: 3px solid var(--ink);
+		border-radius: 0.4rem;
+		background: var(--yellow);
+	}
+
+	.building {
+		fill: #f0b90b;
+	}
+
+	.park {
+		fill: #7fa650;
+	}
+
+	.lane,
+	.street,
+	.avenue {
+		fill: none;
+		stroke: var(--paper);
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+
+	.lane {
+		stroke-width: 8;
+	}
+
+	.street {
+		stroke-width: 20;
+	}
+
+	.avenue {
+		stroke-width: 30;
+	}
+
+	.casing {
+		stroke: var(--ink);
+	}
+
+	.lane.casing {
+		stroke-width: 12;
+	}
+
+	.street.casing {
+		stroke-width: 25;
+	}
+
+	.avenue.casing {
+		stroke-width: 36;
+	}
+
+	text {
+		font-family: var(--font-display);
+		font-weight: 900;
+		text-anchor: middle;
+	}
+
+	.road-name {
+		fill: var(--ink);
+		font-size: 21px;
+		letter-spacing: 0.02em;
+	}
+
+	.market {
+		fill: var(--red);
+		stroke: var(--ink);
+		stroke-width: 5;
+		stroke-linejoin: round;
+	}
+
+	.bus rect,
+	.exit rect,
+	.metro path,
+	.metro rect {
+		stroke: var(--ink);
+		stroke-width: 2.5;
+	}
+
+	.bus text {
+		font-size: 21px;
+	}
+
+	.exit rect {
+		fill: #003189;
+	}
+
+	.exit text {
+		fill: #ffffff;
+		font-size: 22px;
+	}
+
+	.exit--main text {
+		font-size: 30px;
+	}
+
+	.chip rect {
+		fill: var(--paper);
+	}
+
+	.metro text {
+		font-size: 32px;
+	}
+
+	.metro .chip text {
+		fill: var(--ink);
+		font-size: 23px;
+	}
+
+	.road-name .small {
+		font-size: 18px;
+	}
+
+	.sign rect,
+	.stick {
+		fill: var(--paper);
+		stroke: var(--ink);
+		stroke-width: 4;
+		stroke-linejoin: round;
+	}
+
+	.sign-title {
+		fill: var(--red);
+		font-size: 58px;
+	}
+
+	.sign-sub {
+		fill: var(--green);
+		font-size: 34px;
+	}
+
+	figcaption {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.75rem 1.5rem;
+		margin-top: 1.25rem;
+	}
+
+	figcaption > a:not(.btn) {
+		font-weight: 700;
+	}
+
+	small {
+		color: var(--muted);
+		font-size: 0.875rem;
+	}
+
+	small a {
+		color: inherit;
+	}
+
+	/* Sur mobile, le cadre se resserre sur la halle et le métro */
+	@media (max-width: 40rem) {
+		svg {
+			aspect-ratio: 0.93;
+		}
+
+		.road-name,
+		.metro .chip text {
+			font-size: 25px;
+		}
+
+		.exit:not(.exit--main) text,
+		.bus text {
+			font-size: 24px;
+		}
+	}
+
+	@media (min-width: 48rem) {
+		small {
+			margin-left: auto;
+		}
+	}
+</style>
