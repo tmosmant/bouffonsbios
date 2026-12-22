@@ -4,6 +4,7 @@ import { marked } from 'marked';
 import NewsletterSignup from '../components/NewsletterSignup.astro';
 import SiteFlash from '../components/SiteFlash.astro';
 import TransitBadges from '../components/TransitBadges.astro';
+import UploadImage from '../components/UploadImage.astro';
 import Layout from '../layouts/Layout.astro';
 import { getParticipantNames, getPosters } from '../lib/market';
 
@@ -113,12 +114,13 @@ function infoLine2SameRow(line2: string | undefined): boolean {
 					<a class="btn" href={h.ctaSecondaryHref}>{h.ctaSecondaryLabel}</a>
 				</div>
 			</div>
-			<img
+			<UploadImage
 				class="hero__poster"
 				src={openGraphImage}
 				alt={openGraphImageAlt}
-				width="848"
-				height="1264"
+				widths={[432, 640, 848]}
+				sizes="(min-width: 30rem) 27rem, 82vw"
+				loading="eager"
 				fetchpriority="high"
 			/>
 		</div>
@@ -180,7 +182,7 @@ function infoLine2SameRow(line2: string | undefined): boolean {
 					{posters.map((poster) => (
 						<li>
 							<a href={`/articles/${poster.id}/`}>
-								<img src={poster.src} alt={poster.title} loading="lazy" decoding="async" />
+								<UploadImage src={poster.src} alt={poster.title} widths={[280, 400, 560]} sizes="(min-width: 70rem) 17rem, 13rem" />
 								<span aria-hidden="true">{poster.year}</span>
 							</a>
 						</li>

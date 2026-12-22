@@ -7,5 +7,6 @@ import cloudflare from '@astrojs/cloudflare';
 // `astro dev` tourne dans Miniflare avec les vrais bindings (D1, KV…).
 export default defineConfig({
   site: 'https://bouffonsbios.org',
-  adapter: cloudflare(),
+  // Les affiches sont allégées au build, sans service d’images Cloudflare.
+  adapter: cloudflare({ imageService: 'compile' }),
 });
