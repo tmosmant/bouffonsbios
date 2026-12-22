@@ -85,6 +85,7 @@ En local (`wrangler dev`), copier [`.dev.vars.example`](.dev.vars.example) vers 
 |---------|----------------|
 | Site + API Astro | `wrangler.jsonc` → worker **bouffonsbios** |
 | OAuth Decap | `workers/decap-oauth/wrangler.jsonc` → **bouffonsbios-oauth** |
+| Limite d’inscriptions | Binding `NEWSLETTER_LIMITER` : 10 requêtes par minute et par IP sur `/api/newsletter` |
 | Newsletter (D1) | Binding `NEWSLETTER_DB` dans `wrangler.jsonc` ; schéma SQL dans `schema/` |
 
 ## Decap + GitHub en production

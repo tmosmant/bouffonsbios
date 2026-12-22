@@ -22,7 +22,16 @@ function normalizeName(raw: string): string {
 }
 
 export const POST: APIRoute = async ({ request }) => {
-	const db = (env as unknown as { NEWSLETTER_DB?: D1Database }).NEWSLETTER_DB;
+	const { NEWSLETTER_DB: db, NEWSLETTER_LIMITER: limiter } = env as unknown as {
+		NEWSLETTER_DB?: D1Database;
+		NEWSLETTER_LIMITER?: RateLimit;
+	};
+
+	/** Avant tout le reste : un envoi en rafale ne doit pas atteindre la base. */
+	const ip = request.headers.get('CF-Connecting-IP') ?? 'inconnue';
+	if (limiter && !(await limiter.limit({ key: ip })).success) {
+		return json({ error: 'Trop de tentatives, réessayez dans une minute.' }, 429);
+	}
 
 	if (!db) {
 		return json({ error: 'Service indisponible — base de données non configurée.' }, 503);
