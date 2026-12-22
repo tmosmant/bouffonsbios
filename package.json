@@ -19,6 +19,7 @@
   },
   "dependencies": {
     "@astrojs/cloudflare": "^13.1.7",
+    "@astrojs/sitemap": "3.7.4",
     "@fontsource-variable/hanken-grotesk": "^5.3.1",
     "@fontsource/londrina-solid": "^5.3.1",
     "astro": "^6.1.3",
