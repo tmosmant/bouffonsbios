@@ -1,15 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-	<!-- Bonnet de bouffon aux couleurs des affiches, grelots en grains de raisin -->
-	<rect width="64" height="64" rx="13" fill="#ffd23f" />
-	<g stroke="#17140f" stroke-width="2.6" stroke-linejoin="round">
-		<path fill="#c4161d" d="M13 46C15 38 14 33 7 32C7 15 24 11 33 28v18z" />
-		<path fill="#c4161d" d="M51 46C49 38 50 33 57 32C57 15 40 11 31 28v18z" />
-		<path fill="#2f5a1f" d="M21 46c0-14 4-24 11-33 7 9 11 19 11 33z" />
-		<rect x="12" y="44" width="40" height="10" rx="4" fill="#fff" />
-	</g>
-	<g fill="#7a1f4a" stroke="#17140f" stroke-width="2.4">
-		<circle cx="8.5" cy="35" r="5.2" />
-		<circle cx="55.5" cy="35" r="5.2" />
-		<circle cx="32" cy="11" r="5.6" />
-	</g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+	<!-- Verre de vin — favicon Bouffons Bios (nature + bordeaux + reflet) -->
+	<ellipse cx="16" cy="26.85" rx="5.35" ry="1.7" fill="#35624a" />
+	<path
+		fill="#35624a"
+		d="M14.55 16.35a.45.45 0 0 1 .45-.4h1.8a.45.45 0 0 1 .45.4v9.05h-2.7v-9.05z"
+	/>
+	<path
+		fill="#8f2d4a"
+		d="M10.65 5.65h10.7L18.2 14.4c-.78 2.05-1.92 3.05-2.78 3.05h-.84c-.86 0-2-1-2.78-3.05l-3.15-8.75z"
+	/>
+	<path
+		fill="none"
+		stroke="#35624a"
+		stroke-width="1.2"
+		stroke-linejoin="round"
+		stroke-linecap="round"
+		d="M9.55 5h12.9L19 14.85c-1 2.65-2.55 4.1-3.95 4.1h-.1c-1.4 0-2.95-1.45-3.95-4.1L9.55 5z"
+	/>
+	<path fill="#fff" fill-opacity="0.26" d="M12.35 7.1h2.15v4.35l-1.05 3.05-.85-.25.75-2.2V7.1z" />
 </svg>
