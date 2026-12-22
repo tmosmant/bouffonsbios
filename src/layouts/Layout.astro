@@ -103,13 +103,15 @@ function navHrefIsExternal(href: string): boolean {
 			)
 		}
 		<slot name="head" />
+		{/* Avant le premier affichage : le menu mobile est replié d’emblée, et reste ouvert sans JavaScript. */}
+		<script is:inline>document.documentElement.classList.add('js');</script>
 	</head>
 	<body>
 		<a href="#contenu" class="skip">Aller au contenu</a>
 		<header class="site-head">
 			<div class="wrap site-head__inner">
 				<a class="logo" href="/">Bouffons <span>Bios</span></a>
-				<button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu</button>
+				<button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
 				<nav id="site-nav" class="site-nav" aria-label="Navigation principale">
 					<ul>
 						{
@@ -136,8 +138,6 @@ function navHrefIsExternal(href: string): boolean {
 			const btn = document.querySelector<HTMLButtonElement>('.menu-btn');
 			const nav = document.getElementById('site-nav');
 			if (btn && nav) {
-				btn.hidden = false;
-				nav.classList.add('is-collapsible');
 				const toggle = (open: boolean) => {
 					btn.setAttribute('aria-expanded', String(open));
 					nav.classList.toggle('is-open', open);
@@ -234,6 +234,7 @@ function navHrefIsExternal(href: string): boolean {
 	}
 
 	.menu-btn {
+		display: none;
 		min-height: 2.75rem;
 		padding: 0 1rem;
 		border: 2px solid var(--ink);
@@ -279,8 +280,12 @@ function navHrefIsExternal(href: string): boolean {
 			flex-basis: 100%;
 		}
 
-		.site-nav.is-collapsible:not(.is-open) {
+		:global(.js) .site-nav:not(.is-open) {
 			display: none;
+		}
+
+		:global(.js) .menu-btn {
+			display: block;
 		}
 
 		.site-nav ul {
@@ -293,12 +298,6 @@ function navHrefIsExternal(href: string): boolean {
 			padding: 0.7rem 0;
 			border-top: 1px solid var(--line);
 			font-size: 1.15rem;
-		}
-	}
-
-	@media (min-width: 60rem) {
-		.menu-btn {
-			display: none;
 		}
 	}
 

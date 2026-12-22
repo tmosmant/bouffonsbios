@@ -1,0 +1,25 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { Image } from 'astro:assets';
+import { getUpload } from '../lib/uploads';
+
+/** Image de `/uploads/`, servie en WebP à la taille de l’écran. Les autres adresses restent telles quelles. */
+interface Props extends Omit<HTMLAttributes<'img'>, 'src' | 'alt' | 'width' | 'height'> {
+	src: string;
+	alt: string;
+	/** Largeurs générées, en pixels (jamais plus grandes que l’original) */
+	widths: number[];
+	sizes: string;
+}
+
+const { src, alt, widths, sizes, ...attrs } = Astro.props;
+const upload = await getUpload(src);
+---
+
+{
+	upload ? (
+		<Image src={upload} alt={alt} widths={widths} sizes={sizes} format="webp" quality={80} {...attrs} />
+	) : (
+		<img src={src} alt={alt} {...attrs} />
+	)
+}
