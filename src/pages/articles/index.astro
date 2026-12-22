@@ -7,7 +7,11 @@ import Layout from '../../layouts/Layout.astro';
 const posts = await getCollection('articles');
 ---
 
-<Layout title="Articles · Bouffons Bios" description="Articles et actualités" current="articles">
+<Layout
+	title="Archives du marché des vins bio de Montreuil · Bouffons Bios"
+	description="Retrouvez les listes de vignerons, les affiches et les communiqués du marché des vins bio de Montreuil, organisé par Bouffons Bios."
+	current="articles"
+>
 	<h1 class="page-title">Articles</h1>
 	<p>Communiqués, listes de vignerons, affiches et textes du site.</p>
 	<CategoryNav />

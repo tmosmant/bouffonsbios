@@ -6,7 +6,7 @@ category: Communiqués de presse
 ---
 
 **LE 19ÈME MARCHÉ AUX VINS BIO DE MONTREUIL : UN MARCHÉ TRÈS ATTENDU**
-**[Liste des participants](https://bouffonsbios.org/liste-des-participants-2021/)**
+**[Liste des participants](/articles/vignerons-participants-en-2021/)**
 
 Il se fait attendre depuis mars, mais après plusieurs reports liés à l'on ne sait quelle fantaisie d'une nature toujours plus maltraitée malgré les grands discours et les fausses promesses, le 19ème Marché aux vins bios de Montreuil se tiendra le samedi 13 novembre 2021, de 10h à 19h au Palais des Congrès Paris-Est – Marcel Duffriche (Ligne 9, métro Robespierre).
 

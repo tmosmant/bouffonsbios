@@ -4,10 +4,11 @@
 	"name": "bouffonsbios",
 	"workers_dev": false,
 	"preview_urls": false,
-	"main": "@astrojs/cloudflare/entrypoints/server",
+	"main": "./src/worker.ts",
 	"assets": {
 		"directory": "./dist",
-		"binding": "ASSETS"
+		"binding": "ASSETS",
+		"run_worker_first": true
 	},
 	"routes": [
 		{ "pattern": "bouffonsbios.org", "custom_domain": true },

@@ -14,11 +14,20 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content } = await render(post);
 const catSlug = CATEGORY_SLUGS[post.data.category];
+const editionYear = post.id.match(/\b(?:19|20)\d{2}\b/)?.[0];
+const archiveDescriptions = {
+	'Affiches': `Affiche de l’édition ${editionYear} du marché des vins bio de Montreuil, organisé par Bouffons Bios.`,
+	'Communiqués de presse': `Communiqué de Bouffons Bios pour le marché des vins bio de Montreuil ${editionYear}. ${post.data.title}`,
+	'Le Bio': post.data.title,
+	'Nos vignerons': `Liste des vignerons et des domaines présents au marché des vins bio de Montreuil en ${editionYear}.`,
+};
+const description = post.data.excerpt?.trim() || (editionYear ? archiveDescriptions[post.data.category] : post.data.title);
+const titleSuffix = post.data.category === 'Nos vignerons' ? 'Marché des vins bio de Montreuil' : 'Bouffons Bios';
 ---
 
 <Layout
-	title={`${post.data.title} · Bouffons Bios`}
-	description={post.data.excerpt}
+	title={`${post.data.title} · ${titleSuffix}`}
+	description={description}
 	current="articles"
 >
 	<article>

@@ -6,6 +6,13 @@ import Layout from '../../../layouts/Layout.astro';
 import { getPosters } from '../../../lib/market';
 import { CATEGORY_SLUGS, categoryFromSlug } from '../../../site-config';
 
+const categoryDescriptions = {
+	'Affiches': 'Les affiches du marché des vins bio de Montreuil depuis la première édition en 2003.',
+	'Communiqués de presse': 'Les communiqués de presse de Bouffons Bios pour les différentes éditions du marché des vins bio de Montreuil.',
+	'Le Bio': 'Les textes de Bouffons Bios sur la vigne, la vinification et les labels des vins bio.',
+	'Nos vignerons': 'Les listes des vignerons et domaines qui ont participé au marché des vins bio de Montreuil, édition par édition.',
+};
+
 export async function getStaticPaths() {
 	return Object.values(CATEGORY_SLUGS).map((slug) => ({
 		params: { categorie: slug },
@@ -24,7 +31,11 @@ const posters = label === 'Affiches' ? await getPosters() : [];
 const listed = posts.filter((post) => !posters.some((poster) => poster.id === post.id));
 ---
 
-<Layout title={`${label} · Articles · Bouffons Bios`} description={`Articles : ${label}`} current="articles">
+<Layout
+	title={`${label} · Marché des vins bio de Montreuil`}
+	description={categoryDescriptions[label]}
+	current="articles"
+>
 	<h1 class="page-title">{label}</h1>
 	<CategoryNav current={label} />
 	{
