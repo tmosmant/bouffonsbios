@@ -13,6 +13,30 @@ const SECURITY_HEADERS = {
 	'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
 };
 
+/**
+ * Safari ne lit une vidéo que si le serveur répond aux demandes partielles (Range),
+ * ce que les fichiers statiques de Workers ne font pas.
+ */
+async function serveRange(request: Request, response: Response): Promise<Response> {
+	const headers = new Headers(response.headers);
+	headers.set('Accept-Ranges', 'bytes');
+	const match = request.headers.get('Range')?.match(/^bytes=(\d*)-(\d*)$/);
+	if (request.method !== 'GET' || response.status !== 200 || !match || (!match[1] && !match[2])) {
+		return new Response(response.body, { status: response.status, headers });
+	}
+
+	const body = await response.arrayBuffer();
+	const size = body.byteLength;
+	const start = match[1] ? Number(match[1]) : Math.max(0, size - Number(match[2]));
+	const end = match[1] && match[2] ? Math.min(Number(match[2]), size - 1) : size - 1;
+	if (start > end) {
+		return new Response(null, { status: 416, headers: { 'Content-Range': `bytes */${size}` } });
+	}
+	headers.set('Content-Range', `bytes ${start}-${end}/${size}`);
+	headers.set('Content-Length', String(end - start + 1));
+	return new Response(body.slice(start, end + 1), { status: 206, headers });
+}
+
 export default {
 	async fetch(request, env, context) {
 		const url = new URL(request.url);
@@ -24,7 +48,8 @@ export default {
 			url.pathname = legacyPath ?? url.pathname;
 			return Response.redirect(url, request.method === 'GET' || request.method === 'HEAD' ? 301 : 308);
 		}
-		const upstream = await handle(request, env, context);
+		const page = await handle(request, env, context);
+		const upstream = url.pathname.startsWith('/videos/') ? await serveRange(request, page) : page;
 		const response = new Response(upstream.body, upstream);
 		for (const [name, value] of Object.entries(SECURITY_HEADERS)) {
 			response.headers.set(name, value);

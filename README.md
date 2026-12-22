@@ -31,6 +31,10 @@ npm run dev
 
 Le plan est un dessin SVG (`src/components/MarketMap.astro`), affiché sur `/contact/` et `/plan-dacces/`. Les rues et les bâtiments viennent d’OpenStreetMap : `node scripts/plan-marche.mjs` régénère `src/data/plan-marche.json` si le quartier change. Il n’y a ni jeton ni service de carte à configurer.
 
+### Vidéo de l’accueil
+
+`public/videos/marche-2015.mp4` ne se charge qu’au clic. Un fichier statique ne doit pas dépasser 25 Mo sur Cloudflare Workers. `src/worker.ts` répond aux demandes partielles (Range) pour `/videos/`, sans quoi Safari refuse la lecture.
+
 ## Déploiement
 
 En production, le déploiement est déclenché **sur Cloudflare** à chaque push sur **`main`** : [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/git-integration/) clone le dépôt, exécute les commandes configurées dans le dashboard, puis lance Wrangler. **Aucun GitHub Actions** n’est utilisé pour ça.

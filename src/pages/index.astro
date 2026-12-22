@@ -103,16 +103,16 @@ function infoLine2SameRow(line2: string | undefined): boolean {
 				<p class="hero__tagline">
 					<span set:html={taglineHtml} /> · {h.badge}
 				</p>
-				<div class="hero__cta">
-					{
-						isPast ? (
-							<a class="btn btn--solid" href="#newsletter">Être prévenu·e de la prochaine date</a>
-						) : (
-							<a class="btn btn--solid" href={h.participantsHref}>{h.participantsTitle}</a>
-						)
-					}
-					<a class="btn" href={h.ctaSecondaryHref}>{h.ctaSecondaryLabel}</a>
+				<div class="hero__signup">
+					<NewsletterSignup
+						source="accueil"
+						title={isPast ? 'Soyez prévenu·e de la prochaine date' : 'Restez informé·e'}
+					/>
 				</div>
+				<p class="hero__links">
+					{!isPast && <a href={h.participantsHref}>{h.participantsTitle}</a>}
+					<a href={h.ctaSecondaryHref}>{h.ctaSecondaryLabel}</a>
+				</p>
 			</div>
 			<UploadImage
 				class="hero__poster"
@@ -192,9 +192,27 @@ function infoLine2SameRow(line2: string | undefined): boolean {
 		)
 	}
 
-	<section class="news" id="newsletter">
-		<div class="wrap">
-			<NewsletterSignup source="accueil" />
+	<section class="film" aria-labelledby="film-title">
+		<div class="wrap film__inner">
+			<div>
+				<h2 id="film-title" class="section-title">2015, le film</h2>
+				<p>
+					Des vignerons, des visiteurs et une boule à facettes : six minutes dans les allées du 13ᵉ marché, au
+					palais des congrès de Montreuil. L’image a pris de la bouteille, pas l’ambiance.
+				</p>
+			</div>
+			<video
+				controls
+				preload="none"
+				playsinline
+				width="480"
+				height="270"
+				poster="/videos/marche-2015.webp"
+				aria-labelledby="film-title"
+			>
+				<source src="/videos/marche-2015.mp4" type="video/mp4" />
+				<a href="/videos/marche-2015.mp4">Télécharger la vidéo</a>
+			</video>
 		</div>
 	</section>
 
@@ -265,11 +283,20 @@ function infoLine2SameRow(line2: string | undefined): boolean {
 		font-size: 1.1rem;
 	}
 
-	.hero__cta {
+	.hero__signup {
+		margin-top: 1.5rem;
+	}
+
+	.hero__text .hero__links {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0.75rem;
-		margin-top: 2rem;
+		gap: 0.25rem 1.5rem;
+		margin-top: 1.1rem;
+	}
+
+	.hero__links a {
+		color: var(--ink);
+		font-weight: 700;
 	}
 
 	.hero__poster {
@@ -295,12 +322,12 @@ function infoLine2SameRow(line2: string | undefined): boolean {
 
 		.hero__inner {
 			grid-template-columns: minmax(0, 1fr) minmax(20rem, 27rem);
-			align-items: center;
+			align-items: start;
 			column-gap: 4rem;
 		}
 
 		h1 {
-			font-size: clamp(6rem, 11.5vw, 10rem);
+			font-size: clamp(6rem, 10vw, 9rem);
 		}
 	}
 
@@ -448,9 +475,38 @@ function infoLine2SameRow(line2: string | undefined): boolean {
 		font: 900 1.5rem/1 var(--font-display);
 	}
 
-	.news {
+	.film {
 		background: var(--yellow);
 		padding-block: var(--section);
+	}
+
+	.film__inner {
+		display: grid;
+		gap: 2rem 4rem;
+		align-items: center;
+	}
+
+	.film p {
+		max-width: 44ch;
+		margin: 1rem 0 0;
+		font-size: 1.1rem;
+	}
+
+	.film video {
+		display: block;
+		width: 100%;
+		max-width: 40rem;
+		height: auto;
+		aspect-ratio: 16 / 9;
+		border: 3px solid var(--ink);
+		border-radius: 0.4rem;
+		background: var(--ink);
+	}
+
+	@media (min-width: 56rem) {
+		.film__inner {
+			grid-template-columns: 1fr 1.35fr;
+		}
 	}
 
 	.presse {

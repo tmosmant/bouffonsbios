@@ -2,19 +2,15 @@
 interface Props {
 	/** Contexte transmis à l'API pour savoir d'où vient l'inscription */
 	source?: string;
+	title?: string;
 }
-const { source = 'site' } = Astro.props;
+const { source = 'site', title = 'Restez informé·e' } = Astro.props;
 const formId = `newsletter-form-${source.replace(/[^a-z0-9]/gi, '-')}`;
 ---
 
-<aside class="newsletter" aria-labelledby={`${formId}-title`}>
-	<div class="newsletter__inner">
-		<div>
-			<h2 id={`${formId}-title`} class="section-title">Restez informé·e</h2>
-			<p class="newsletter__desc">
-				Lancement du marché, nouveaux vignerons, actu de l’association : un e‑mail de temps en temps, sans pub.
-			</p>
-		</div>
+<section class="newsletter" id="newsletter" aria-labelledby={`${formId}-title`}>
+	<h2 id={`${formId}-title`}>{title}</h2>
+	<p class="newsletter__desc">Un e‑mail de temps en temps, sans pub.</p>
 		<form id={formId} class="newsletter__form" data-source={source} novalidate>
 			<div class="newsletter__row">
 				<label for={`${formId}-name`} class="newsletter__label">Prénom et nom</label>
@@ -46,8 +42,7 @@ const formId = `newsletter-form-${source.replace(/[^a-z0-9]/gi, '-')}`;
 			<button class="btn btn--solid newsletter__btn" type="submit">S'inscrire</button>
 			<p id={`${formId}-status`} class="newsletter__status" role="status" aria-live="polite"></p>
 		</form>
-	</div>
-</aside>
+</section>
 
 <script>
 	document.querySelectorAll<HTMLFormElement>('form[data-source]').forEach((form) => {
@@ -112,26 +107,27 @@ const formId = `newsletter-form-${source.replace(/[^a-z0-9]/gi, '-')}`;
 </script>
 
 <style>
-	.newsletter__inner {
-		display: grid;
-		gap: 2rem 4rem;
+	.newsletter {
+		max-width: 38rem;
+	}
+
+	h2 {
+		font-size: clamp(1.5rem, 3.4vw, 2rem);
 	}
 
 	.newsletter__desc {
-		max-width: 40ch;
-		margin: 1rem 0 0;
-		font-size: 1.1rem;
+		margin: 0.25rem 0 0;
 	}
 
 	.newsletter__form {
 		display: grid;
-		gap: 1rem;
-		align-content: start;
+		gap: 0.75rem;
+		margin-top: 0.85rem;
 	}
 
 	.newsletter__label {
 		display: block;
-		margin-bottom: 0.35rem;
+		margin-bottom: 0.2rem;
 		font-weight: 700;
 	}
 
@@ -161,8 +157,11 @@ const formId = `newsletter-form-${source.replace(/[^a-z0-9]/gi, '-')}`;
 
 	.newsletter__status {
 		margin: 0;
-		min-height: 1.6em;
 		font-weight: 700;
+	}
+
+	.newsletter__status:empty {
+		display: none;
 	}
 
 	.newsletter__status[data-type='success'] {
@@ -184,12 +183,6 @@ const formId = `newsletter-form-${source.replace(/[^a-z0-9]/gi, '-')}`;
 
 		.newsletter__status {
 			align-self: center;
-		}
-	}
-
-	@media (min-width: 60rem) {
-		.newsletter__inner {
-			grid-template-columns: 1fr 1.4fr;
 		}
 	}
 </style>
