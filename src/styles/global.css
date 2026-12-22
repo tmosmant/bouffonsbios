@@ -1,0 +1,217 @@
+/*
+ * Charte tirée des affiches du marché : encre noire, papier blanc,
+ * rouge et vert du lettrage, jaune des abeilles.
+ */
+:root {
+	color-scheme: light only;
+	--ink: #17140f;
+	--paper: #ffffff;
+	--red: #c4161d;
+	--red-deep: #9c0f15;
+	--green: #2f5a1f;
+	--green-deep: #234517;
+	--yellow: #ffd23f;
+	--muted: #57534b;
+	--line: #d9d6cf;
+
+	--font-body: 'Hanken Grotesk Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+	--font-display: 'Londrina Solid', 'Arial Narrow', Impact, sans-serif;
+
+	--gutter: clamp(1.15rem, 4vw, 2.5rem);
+	--wide: 74rem;
+	--section: clamp(3.5rem, 8vw, 6.5rem);
+	--ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	background: var(--paper);
+	color: var(--ink);
+	font-family: var(--font-body);
+	font-size: 1.0625rem;
+	line-height: 1.6;
+	-webkit-text-size-adjust: 100%;
+}
+
+body {
+	margin: 0;
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
+}
+
+p,
+li,
+dd {
+	text-wrap: pretty;
+}
+
+img {
+	max-width: 100%;
+	height: auto;
+}
+
+a {
+	color: var(--red);
+	text-underline-offset: 0.18em;
+	text-decoration-thickness: 0.07em;
+}
+
+a:hover {
+	color: var(--red-deep);
+	text-decoration-thickness: 0.14em;
+}
+
+:focus-visible {
+	outline: 3px solid var(--ink);
+	outline-offset: 3px;
+	border-radius: 2px;
+}
+
+.on-dark :focus-visible {
+	outline-color: var(--yellow);
+}
+
+::selection {
+	background: var(--yellow);
+	color: var(--ink);
+}
+
+h1,
+h2 {
+	font-family: var(--font-display);
+	font-weight: 900;
+	line-height: 0.98;
+	letter-spacing: 0;
+	text-wrap: balance;
+	margin: 0;
+}
+
+.page-title {
+	font-size: clamp(3rem, 9vw, 5.75rem);
+	color: var(--red);
+}
+
+.section-title {
+	font-size: clamp(2.25rem, 5.5vw, 3.75rem);
+}
+
+.wrap {
+	width: 100%;
+	max-width: calc(var(--wide) + 2 * var(--gutter));
+	margin-inline: auto;
+	padding-inline: var(--gutter);
+}
+
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 3rem;
+	padding: 0.6rem 1.35rem;
+	border: 2px solid var(--ink);
+	border-radius: 0.4rem;
+	background: transparent;
+	color: var(--ink);
+	font: 700 1rem/1.2 var(--font-body);
+	text-decoration: none;
+	cursor: pointer;
+	transition:
+		background-color 0.18s,
+		color 0.18s;
+}
+
+.btn:hover {
+	background: var(--ink);
+	color: var(--paper);
+}
+
+.btn--solid {
+	background: var(--ink);
+	color: var(--paper);
+}
+
+.btn--solid:hover {
+	background: var(--red);
+	border-color: var(--red);
+}
+
+/* Contenu Markdown (articles, manifeste) */
+.prose {
+	max-width: 68ch;
+	overflow-wrap: break-word;
+}
+
+.prose > :first-child {
+	margin-top: 0;
+}
+
+.prose > :last-child {
+	margin-bottom: 0;
+}
+
+.prose :where(p, ul, ol, blockquote, pre) {
+	margin: 0 0 1.2em;
+	text-wrap: pretty;
+}
+
+.prose :where(h2, h3) {
+	margin: 2em 0 0.5em;
+}
+
+.prose :where(h2) {
+	font-size: 2rem;
+}
+
+.prose :where(h3) {
+	font-size: 1.2rem;
+	line-height: 1.3;
+}
+
+.prose :where(ul, ol) {
+	padding-left: 1.2em;
+}
+
+.prose :where(li) {
+	margin-block: 0.4em;
+}
+
+.prose :where(li)::marker {
+	color: var(--red);
+}
+
+.prose :where(blockquote) {
+	padding: 1rem 1.25rem;
+	background: #f3f5ee;
+}
+
+.prose :where(img) {
+	display: block;
+	border: 1px solid var(--line);
+}
+
+.prose :where(hr) {
+	border: 0;
+	border-top: 2px solid var(--ink);
+	margin: 2.5rem 0;
+}
+
+.prose :where(pre) {
+	padding: 1rem;
+	overflow-x: auto;
+	background: #f3f5ee;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation: none !important;
+		transition: none !important;
+	}
+}

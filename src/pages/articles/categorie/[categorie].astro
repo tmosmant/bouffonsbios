@@ -1,7 +1,10 @@
 ---
 import { getCollection } from 'astro:content';
+import ArticleList from '../../../components/ArticleList.astro';
+import CategoryNav from '../../../components/CategoryNav.astro';
 import Layout from '../../../layouts/Layout.astro';
-import { CATEGORY_SLUGS, categoryFromSlug, ARTICLE_CATEGORIES, type ArticleCategory } from '../../../site-config';
+import { getPosters } from '../../../lib/market';
+import { CATEGORY_SLUGS, categoryFromSlug } from '../../../site-config';
 
 export async function getStaticPaths() {
 	return Object.values(CATEGORY_SLUGS).map((slug) => ({
@@ -15,215 +18,71 @@ if (!label) {
 	throw new Error(`Catégorie inconnue : ${raw}`);
 }
 
-const allPosts = await getCollection('articles');
-const posts = allPosts
-	.filter(({ data }) => data.category === label)
-	.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-
-const byCat: Record<ArticleCategory, number> = {
-	Affiches: 0,
-	'Communiqués de presse': 0,
-	'Le Bio': 0,
-	'Nos vignerons': 0,
-};
-for (const p of allPosts) {
-	byCat[p.data.category] += 1;
-}
+const posts = await getCollection('articles', ({ data }) => data.category === label);
+const posters = label === 'Affiches' ? await getPosters() : [];
+/** Une affiche sans image reste listée, pour qu’aucun article ne disparaisse. */
+const listed = posts.filter((post) => !posters.some((poster) => poster.id === post.id));
 ---
 
-<Layout
-	title={`${label} — Articles — Bouffons Bios`}
-	description={`Articles : ${label}`}
-	current="articles"
-	mainClass="site-main--narrow"
->
-	<h1>{label}</h1>
-	<p class="intro">
-		<a href="/articles/">← Tous les articles</a>
-	</p>
-
-	<nav class="filters" aria-label="Filtrer par catégorie">
-		{
-			ARTICLE_CATEGORIES.map((cat) => (
-				<a
-					href={`/articles/categorie/${CATEGORY_SLUGS[cat]}/`}
-					class:list={['chip', { 'chip-active': cat === label }]}
-					aria-current={cat === label ? 'page' : undefined}
-				>
-					{cat}
-					<span class="count">{byCat[cat]}</span>
-				</a>
-			))
-		}
-	</nav>
-
-	<ul class="article-list">
-		{
-			posts.map((post) => (
-				<li>
-					<article class="article-card">
-						<time class="article-card__date" datetime={post.data.date.toISOString()}>
-							{post.data.date.toLocaleDateString('fr-FR', {
-								year: 'numeric',
-								month: 'long',
-								day: 'numeric',
-							})}
-						</time>
-						<h2 class="article-card__title">
-							<a href={`/articles/${post.id}/`}>{post.data.title}</a>
-						</h2>
-						{post.data.excerpt && <p class="article-card__excerpt">{post.data.excerpt}</p>}
-					</article>
-				</li>
-			))
-		}
-	</ul>
+<Layout title={`${label} — Articles — Bouffons Bios`} description={`Articles : ${label}`} current="articles">
+	<h1 class="page-title">{label}</h1>
+	<CategoryNav current={label} />
+	{
+		posters.length > 0 && (
+			<ul class="wall">
+				{posters.map((poster) => (
+					<li>
+						<a href={`/articles/${poster.id}/`}>
+							<img src={poster.src} alt={poster.title} loading="lazy" decoding="async" />
+							<span aria-hidden="true">{poster.year}</span>
+						</a>
+					</li>
+				))}
+			</ul>
+		)
+	}
+	<ArticleList posts={listed} />
 </Layout>
 
 <style>
-	h1 {
-		margin-top: 0;
-		font-family: var(--font-display, Georgia, serif);
-		font-weight: 800;
-		letter-spacing: -0.02em;
-	}
-	.intro {
-		margin: 0 0 1.25rem;
-		font-size: 0.95rem;
-	}
-	.intro a {
-		color: var(--accent-nature, #35624a);
-		font-weight: 600;
-	}
-	.intro a:hover {
-		color: var(--accent, #8f2d4a);
-	}
-	.filters {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.45rem;
-		margin-bottom: 1.75rem;
-	}
-	.chip {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.35rem;
-		padding: 0.38rem 0.72rem;
-		border-radius: 999px;
-		font-size: 0.82rem;
-		font-weight: 500;
-		text-decoration: none;
-		color: var(--muted, #5a5c52);
-		background: color-mix(in srgb, var(--accent-nature) 8%, transparent);
-		border: 1px solid var(--border, #dcd4c8);
-		transition:
-			transform 0.15s ease,
-			box-shadow 0.15s ease,
-			border-color 0.15s ease,
-			background 0.15s ease,
-			color 0.15s ease;
-	}
-	.chip:hover {
-		color: var(--accent, #8f2d4a);
-		border-color: color-mix(in srgb, var(--accent-nature) 45%, var(--border));
-		background: linear-gradient(
-			135deg,
-			color-mix(in srgb, var(--joy) 12%, transparent),
-			color-mix(in srgb, var(--accent-nature) 10%, transparent)
-		);
-		transform: translateY(-1px);
-		box-shadow: 0 4px 14px color-mix(in srgb, var(--accent-nature) 12%, transparent);
-	}
-	.chip-active {
-		background: linear-gradient(
-			135deg,
-			color-mix(in srgb, var(--accent) 16%, transparent),
-			color-mix(in srgb, var(--joy) 12%, transparent)
-		);
-		color: var(--accent, #8f2d4a);
-		border-color: color-mix(in srgb, var(--joy) 40%, var(--accent));
-		font-weight: 600;
-	}
-	.count {
-		opacity: 0.75;
-		font-size: 0.78rem;
-	}
-
-	.article-list {
-		list-style: none;
+	.wall {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr));
+		gap: 2rem 1.25rem;
+		margin: 0;
 		padding: 0;
-		margin: 0;
-		display: flex;
-		flex-direction: column;
-		gap: 1rem;
+		list-style: none;
 	}
 
-	.article-card {
-		margin: 0;
-		padding: 1.05rem 1.15rem 1.2rem;
-		border-radius: 0.95rem;
-		border: 1px solid color-mix(in srgb, var(--border) 72%, var(--accent-nature));
-		background: linear-gradient(
-			168deg,
-			color-mix(in srgb, var(--joy) 9%, var(--bg)) 0%,
-			color-mix(in srgb, var(--accent-nature) 5%, var(--bg)) 48%,
-			var(--bg) 100%
-		);
-		box-shadow:
-			0 1px 0 color-mix(in srgb, var(--joy) 11%, transparent) inset,
-			0 10px 32px -20px color-mix(in srgb, var(--accent) 22%, transparent);
-		transition:
-			border-color 0.2s ease,
-			box-shadow 0.2s ease,
-			transform 0.2s ease;
+	@media (min-width: 48rem) {
+		.wall {
+			grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+			gap: 3rem 2rem;
+		}
 	}
 
-	.article-card:hover {
-		border-color: color-mix(in srgb, var(--accent-nature) 32%, var(--border));
-		box-shadow:
-			0 1px 0 color-mix(in srgb, var(--joy) 14%, transparent) inset,
-			0 14px 40px -18px color-mix(in srgb, var(--accent) 28%, transparent);
-		transform: translateY(-2px);
-	}
-
-	.article-card > .article-card__date {
+	.wall a {
 		display: block;
-		margin-bottom: 0.55rem;
-		font-size: 0.78rem;
-		font-weight: 600;
-		font-variant-numeric: tabular-nums;
-		color: var(--muted, #5c5850);
-		letter-spacing: 0.02em;
-	}
-
-	.article-card__title {
-		margin: 0;
-		font-family: var(--font-display, Georgia, serif);
-		font-size: clamp(1.08rem, 2.8vw, 1.28rem);
-		font-weight: 800;
-		line-height: 1.22;
-		letter-spacing: -0.02em;
-		text-rendering: optimizeLegibility;
-	}
-
-	.article-card__title a {
-		color: var(--fg, #1c221c);
+		color: var(--ink);
 		text-decoration: none;
-		transition: color 0.15s ease;
 	}
 
-	.article-card__title a:hover {
-		color: var(--accent, #8f2d4a);
+	.wall img {
+		display: block;
+		width: 100%;
+		aspect-ratio: 5 / 7;
+		object-fit: contain;
+		object-position: bottom;
+		transition: transform 0.35s var(--ease);
 	}
 
-	.article-card__excerpt {
-		margin: 0.55rem 0 0;
-		font-size: 0.9rem;
-		line-height: 1.55;
-		color: var(--muted, #5c5850);
-		display: -webkit-box;
-		-webkit-box-orient: vertical;
-		-webkit-line-clamp: 3;
-		overflow: hidden;
+	.wall a:hover img {
+		transform: translateY(-0.4rem) rotate(-0.6deg);
+	}
+
+	.wall span {
+		display: block;
+		margin-top: 0.6rem;
+		font: 900 1.6rem/1 var(--font-display);
 	}
 </style>

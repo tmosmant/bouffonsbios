@@ -1,0 +1,70 @@
+---
+import { getCollection } from 'astro:content';
+import { ARTICLE_CATEGORIES, CATEGORY_SLUGS, type ArticleCategory } from '../site-config';
+
+interface Props {
+	/** Catégorie affichée ; absente sur la page « tous les articles » */
+	current?: ArticleCategory;
+}
+const { current } = Astro.props;
+const posts = await getCollection('articles');
+const count = (category: ArticleCategory) => posts.filter(({ data }) => data.category === category).length;
+---
+
+<nav aria-label="Filtrer par catégorie">
+	<ul>
+		<li>
+			<a href="/articles/" aria-current={current ? undefined : 'page'}>Tout <span>{posts.length}</span></a>
+		</li>
+		{
+			ARTICLE_CATEGORIES.map((category) => (
+				<li>
+					<a
+						href={`/articles/categorie/${CATEGORY_SLUGS[category]}/`}
+						aria-current={category === current ? 'page' : undefined}
+					>
+						{category} <span>{count(category)}</span>
+					</a>
+				</li>
+			))
+		}
+	</ul>
+</nav>
+
+<style>
+	ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		margin: 1.75rem 0 3rem;
+		padding: 0;
+		list-style: none;
+	}
+
+	a {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45rem;
+		min-height: 2.75rem;
+		padding: 0.3rem 1rem;
+		border: 2px solid var(--ink);
+		border-radius: 0.4rem;
+		color: var(--ink);
+		font-weight: 700;
+		text-decoration: none;
+	}
+
+	a:hover {
+		background: var(--yellow);
+		color: var(--ink);
+	}
+
+	a[aria-current] {
+		background: var(--ink);
+		color: var(--paper);
+	}
+
+	span {
+		font-weight: 400;
+	}
+</style>

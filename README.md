@@ -13,7 +13,6 @@ Site [Astro](https://astro.build) + [Decap CMS](https://decapcms.org), déployé
 | Ressource | URL |
 |-----------|-----|
 | Site (prod) | <https://bouffonsbios.org> · <https://www.bouffonsbios.org> |
-| Alias Workers | <https://bouffonsbios.thomas-mosmant.workers.dev> |
 | Admin Decap | <https://bouffonsbios.org/admin/> |
 | OAuth GitHub (proxy) | <https://bouffonsbios-oauth.thomas-mosmant.workers.dev> |
 | Déploiements (historique / retry) | [Workers & Pages](https://dash.cloudflare.com/) → worker concerné → *Deployments* |
@@ -127,6 +126,8 @@ Fichiers éditables via **Decap** (`/admin/`) ou à la main ; schéma Zod : `src
 | Manifeste | `src/content/manifeste.json` |
 | Bloc presse (accueil) | `src/content/presse.json` |
 | Médias | `public/uploads/` |
+
+Charte graphique : variables et styles communs dans `src/styles/global.css`. Sur l’accueil, les noms de vignerons sont lus dans l’article lié par `participantsHref` et la frise dans les articles de la catégorie *Affiches*. L’affiche du héros est le champ `ogImage`.
 
 Les **`id`** des liens de navigation doivent rester alignés avec le prop `current` des pages dans `src/pages/` (ex. `highlight`, `articles`, `manifeste`, `contact`, `plan`) pour l’état actif du menu.
 

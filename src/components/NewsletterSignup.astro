@@ -9,11 +9,12 @@ const formId = `newsletter-form-${source.replace(/[^a-z0-9]/gi, '-')}`;
 
 <aside class="newsletter" aria-labelledby={`${formId}-title`}>
 	<div class="newsletter__inner">
-		<p class="newsletter__kicker">Newsletter</p>
-		<h2 id={`${formId}-title`} class="newsletter__title">Restez informé·e</h2>
-		<p class="newsletter__desc">
-			Lancement du marché, nouveaux vignerons, actu de l'association — un e-mail de temps en temps, sans pub.
-		</p>
+		<div>
+			<h2 id={`${formId}-title`} class="section-title">Restez informé·e</h2>
+			<p class="newsletter__desc">
+				Lancement du marché, nouveaux vignerons, actu de l’association : un e‑mail de temps en temps, sans pub.
+			</p>
+		</div>
 		<form id={formId} class="newsletter__form" data-source={source} novalidate>
 			<div class="newsletter__row">
 				<label for={`${formId}-name`} class="newsletter__label">Prénom et nom</label>
@@ -42,7 +43,7 @@ const formId = `newsletter-form-${source.replace(/[^a-z0-9]/gi, '-')}`;
 					aria-describedby={`${formId}-status`}
 				/>
 			</div>
-			<button class="newsletter__btn" type="submit">S'inscrire</button>
+			<button class="btn btn--solid newsletter__btn" type="submit">S'inscrire</button>
 			<p id={`${formId}-status`} class="newsletter__status" role="status" aria-live="polite"></p>
 		</form>
 	</div>
@@ -115,140 +116,47 @@ const formId = `newsletter-form-${source.replace(/[^a-z0-9]/gi, '-')}`;
 </script>
 
 <style>
-	/* Même langage que l’encart presse : crème, vigne, pas d’icône décorative */
-	.newsletter {
-		font-family: var(--font-body, system-ui, sans-serif);
-		margin: 0;
-		padding: 1.1rem 1rem 1.15rem;
-		border-radius: 1.05rem;
-		border: 1px solid color-mix(in srgb, var(--border) 72%, var(--accent-nature));
-		background: linear-gradient(
-			165deg,
-			color-mix(in srgb, var(--joy) 10%, var(--bg)),
-			color-mix(in srgb, var(--accent-nature) 7%, var(--bg)) 55%,
-			var(--bg)
-		);
-		box-shadow:
-			0 1px 0 color-mix(in srgb, var(--joy) 12%, transparent) inset,
-			0 8px 28px -14px color-mix(in srgb, var(--accent) 22%, transparent);
-	}
-
 	.newsletter__inner {
-		display: flex;
-		flex-direction: column;
-		gap: 0.75rem;
-	}
-
-	.newsletter__kicker {
-		margin: 0;
-		font-size: 0.65rem;
-		font-weight: 700;
-		letter-spacing: 0.1em;
-		text-transform: uppercase;
-		color: var(--accent, #8f2d4a);
-	}
-
-	.newsletter__title {
-		margin: 0;
-		font-family: var(--font-display, Georgia, serif);
-		font-size: 1.05rem;
-		font-weight: 800;
-		line-height: 1.2;
-		letter-spacing: -0.01em;
-		color: var(--accent-nature, #35624a);
-		text-rendering: optimizeLegibility;
+		display: grid;
+		gap: 2rem 4rem;
 	}
 
 	.newsletter__desc {
-		margin: 0;
-		font-size: 0.82rem;
-		line-height: 1.45;
-		color: var(--muted, #5c5850);
+		max-width: 40ch;
+		margin: 1rem 0 0;
+		font-size: 1.1rem;
 	}
 
 	.newsletter__form {
-		display: flex;
-		flex-direction: column;
-		gap: 0.55rem;
-		margin-top: 0.15rem;
-	}
-
-	.newsletter__row {
-		display: flex;
-		flex-direction: column;
-		gap: 0.3rem;
+		display: grid;
+		gap: 1rem;
+		align-content: start;
 	}
 
 	.newsletter__label {
-		font-size: 0.72rem;
-		font-weight: 600;
-		letter-spacing: 0.05em;
-		text-transform: uppercase;
-		color: var(--muted, #5c5850);
+		display: block;
+		margin-bottom: 0.35rem;
+		font-weight: 700;
 	}
 
 	.newsletter__input {
 		width: 100%;
-		padding: 0.58rem 0.72rem;
-		border-radius: 0.65rem;
-		border: 1px solid color-mix(in srgb, var(--border) 88%, var(--accent-nature));
-		background: color-mix(in srgb, var(--bg) 65%, transparent);
-		color: var(--fg);
-		font-family: inherit;
-		font-size: 0.9rem;
-		outline: none;
-		transition:
-			border-color 0.18s ease,
-			box-shadow 0.18s ease;
+		min-height: 3rem;
+		padding: 0.6rem 0.85rem;
+		border: 2px solid var(--ink);
+		border-radius: 0.4rem;
+		background: var(--paper);
+		color: var(--ink);
+		font: inherit;
 	}
 
 	.newsletter__input::placeholder {
-		color: color-mix(in srgb, var(--muted) 62%, transparent);
-	}
-
-	.newsletter__input:focus {
-		border-color: color-mix(in srgb, var(--accent-nature) 45%, var(--border));
-		box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-nature) 12%, transparent);
-	}
-
-	.newsletter__btn {
-		width: 100%;
-		padding: 0.58rem 1rem;
-		border-radius: 0.65rem;
-		border: 1px solid color-mix(in srgb, var(--accent-nature) 35%, var(--border));
-		background: linear-gradient(
-			180deg,
-			color-mix(in srgb, var(--accent-nature) 12%, var(--bg)),
-			color-mix(in srgb, var(--accent-nature) 6%, var(--bg))
-		);
-		color: var(--accent-nature, #35624a);
-		font-family: inherit;
-		font-size: 0.88rem;
-		font-weight: 700;
-		cursor: pointer;
-		transition:
-			background 0.18s ease,
-			border-color 0.18s ease,
-			color 0.18s ease;
-	}
-
-	.newsletter__btn:hover:not(:disabled) {
-		background: linear-gradient(
-			180deg,
-			color-mix(in srgb, var(--accent-nature) 22%, var(--bg)),
-			color-mix(in srgb, var(--accent-nature) 14%, var(--bg))
-		);
-		border-color: var(--accent-nature, #35624a);
-		color: var(--fg, #1c221c);
+		color: var(--muted);
 	}
 
 	.newsletter__btn:disabled {
-		opacity: 0.65;
-		cursor: default;
-	}
-
-	.newsletter__btn--loading {
-		pointer-events: none;
+		opacity: 0.6;
+		cursor: progress;
 	}
 
 	.newsletter__btn--loading::after {
@@ -257,23 +165,35 @@ const formId = `newsletter-form-${source.replace(/[^a-z0-9]/gi, '-')}`;
 
 	.newsletter__status {
 		margin: 0;
-		font-size: 0.82rem;
-		line-height: 1.4;
-		min-height: 1.25em;
+		min-height: 1.6em;
+		font-weight: 700;
 	}
 
 	.newsletter__status[data-type='success'] {
-		color: var(--accent-nature);
-		font-weight: 600;
+		color: var(--green-deep);
 	}
 
 	.newsletter__status[data-type='error'] {
-		color: var(--accent);
+		color: var(--red-deep);
 	}
 
-	.newsletter__status[data-type='info'] {
-		color: var(--joy, #c9892e);
-		font-weight: 600;
+	@media (min-width: 40rem) {
+		.newsletter__form {
+			grid-template-columns: 1fr 1fr;
+		}
+
+		.newsletter__btn {
+			justify-self: start;
+		}
+
+		.newsletter__status {
+			align-self: center;
+		}
 	}
 
+	@media (min-width: 60rem) {
+		.newsletter__inner {
+			grid-template-columns: 1fr 1.4fr;
+		}
+	}
 </style>

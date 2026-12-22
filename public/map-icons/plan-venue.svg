@@ -8,11 +8,11 @@
 	<!-- Pin + point central = « vous êtes ici » sans texte -->
 	<path
 		filter="url(#plan-venue-shadow)"
-		fill="#c9892e"
+		fill="#c4161d"
 		stroke="#7c5a2b"
 		stroke-width="2"
 		d="M48 8c-16.5 0-30 13.2-30 29.5C18 58 48 96 48 96s30-38 30-58.5C78 21.2 64.5 8 48 8z"
 	/>
-	<circle cx="48" cy="37.5" r="14" fill="#fff8f0" stroke="#8f2d4a" stroke-width="1.8" />
-	<circle cx="48" cy="37.5" r="5.5" fill="#8f2d4a" />
+	<circle cx="48" cy="37.5" r="14" fill="#ffffff" stroke="#17140f" stroke-width="1.8" />
+	<circle cx="48" cy="37.5" r="5.5" fill="#17140f" />
 </svg>

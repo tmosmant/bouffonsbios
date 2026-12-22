@@ -25,13 +25,6 @@ const hasLink = linkL !== '' && linkH !== '';
 	aria-label={titleTrim ? undefined : 'Annonce'}
 	aria-labelledby={titleTrim ? regionId : undefined}
 >
-	{
-		placement === 'home' ? (
-			<span class="site-flash__flash-icon" aria-hidden="true">
-				<span class="site-flash__flash-icon-inner">⚡</span>
-			</span>
-		) : null
-	}
 	<div class="site-flash__inner">
 		{titleTrim ? <h2 id={regionId} class="site-flash__title">{titleTrim}</h2> : null}
 		<div class="site-flash__body markdown-inline" set:html={bodyHtml} />
@@ -52,174 +45,36 @@ const hasLink = linkL !== '' && linkH !== '';
 
 <style>
 	.site-flash {
-		font-family: var(--font-body, system-ui, sans-serif);
-		padding: 1rem 1.1rem 1.05rem;
-		border-radius: 1rem;
-		border: 1px solid color-mix(in srgb, var(--border) 75%, var(--joy));
-		background: linear-gradient(
-			145deg,
-			color-mix(in srgb, var(--joy) 14%, var(--bg)),
-			color-mix(in srgb, var(--accent-nature) 9%, var(--bg)) 55%,
-			var(--bg)
-		);
-		box-shadow:
-			0 1px 0 color-mix(in srgb, var(--joy) 18%, transparent) inset,
-			0 6px 22px -12px color-mix(in srgb, var(--accent) 22%, transparent);
-	}
-
-	.site-flash__inner {
-		min-width: 0;
-		flex: 1;
-	}
-
-	/* Bandeau d’annonce pleine largeur (accueil) */
-	.site-flash--home {
-		display: flex;
-		flex-direction: row;
-		align-items: flex-start;
-		gap: 0.85rem;
-		width: 100%;
-		margin: 0;
-		padding: 0.9rem 1rem 0.95rem 0.95rem;
-		border-radius: 0.7rem;
-		border: 1px solid color-mix(in srgb, var(--joy) 42%, var(--border));
-		background: linear-gradient(
-			105deg,
-			color-mix(in srgb, var(--joy) 26%, var(--bg)) 0%,
-			color-mix(in srgb, var(--joy) 12%, var(--bg)) 38%,
-			color-mix(in srgb, var(--accent-nature) 8%, var(--bg)) 100%
-		);
-		box-shadow:
-			0 1px 0 color-mix(in srgb, var(--joy) 28%, transparent) inset,
-			0 0 0 1px color-mix(in srgb, var(--joy) 12%, transparent) inset,
-			0 10px 28px -18px color-mix(in srgb, var(--accent) 35%, transparent);
-	}
-
-	.site-flash__flash-icon {
-		flex-shrink: 0;
-		display: grid;
-		place-items: center;
-		width: 2.5rem;
-		height: 2.5rem;
-		margin-top: 0.05rem;
-		border-radius: 0.55rem;
-		background: color-mix(in srgb, var(--joy) 45%, var(--bg));
-		border: 1px solid color-mix(in srgb, var(--joy) 55%, transparent);
-		box-shadow: 0 1px 0 color-mix(in srgb, var(--fg) 8%, transparent) inset;
-	}
-
-	.site-flash__flash-icon-inner {
-		font-size: 1.2rem;
-		line-height: 1;
-		filter: saturate(1.15);
+		padding: 1rem var(--gutter);
+		background: var(--red);
+		color: var(--paper);
 	}
 
 	.site-flash--global {
-		margin: -0.35rem 0 1.35rem;
+		margin-bottom: 2.5rem;
+		border-radius: 0.4rem;
 	}
 
-	.site-flash--global .site-flash__inner {
-		flex: initial;
+	.site-flash__inner {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0.25rem 1.25rem;
+		max-width: var(--wide);
+		margin-inline: auto;
 	}
 
 	.site-flash__title {
-		margin: 0 0 0.5rem;
-		font-family: var(--font-display, Georgia, serif);
-		font-size: 1rem;
-		font-weight: 800;
-		line-height: 1.25;
-		letter-spacing: -0.02em;
-		color: var(--accent-nature);
-		text-rendering: optimizeLegibility;
+		font-size: 1.5rem;
 	}
 
-	.site-flash--home .site-flash__title {
-		margin: 0 0 0.4rem;
-		font-family: var(--font-body, system-ui, sans-serif);
-		font-size: 0.68rem;
-		font-weight: 800;
-		line-height: 1.2;
-		letter-spacing: 0.14em;
-		text-transform: uppercase;
-		color: color-mix(in srgb, var(--fg) 72%, var(--accent));
-		padding: 0.28rem 0.55rem;
-		width: fit-content;
-		max-width: 100%;
-		border-radius: 0.35rem;
-		background: color-mix(in srgb, var(--bg) 55%, transparent);
-		border: 1px solid color-mix(in srgb, var(--joy) 35%, transparent);
-	}
-
-	.site-flash__body {
-		margin: 0;
-		font-size: 0.92rem;
-		line-height: 1.5;
-		color: var(--muted);
-	}
-
-	.site-flash--home .site-flash__body {
-		font-size: 0.95rem;
-		color: color-mix(in srgb, var(--fg) 88%, var(--muted));
-		line-height: 1.55;
-	}
-
-	.site-flash__body :global(p) {
-		margin: 0 0 0.55em;
-	}
-
-	.site-flash__body :global(p:last-child) {
-		margin-bottom: 0;
-	}
-
-	.site-flash__body :global(a) {
-		color: var(--accent);
-		font-weight: 600;
-		text-decoration: underline;
-		text-underline-offset: 0.18em;
-	}
-
-	.site-flash__body :global(a:hover) {
-		color: color-mix(in srgb, var(--accent) 70%, var(--joy));
-	}
-
-	.site-flash__body :global(strong) {
-		color: var(--fg);
-		font-weight: 600;
-	}
-
+	.site-flash__body :global(p),
 	.site-flash__cta {
-		margin: 0.75rem 0 0;
+		margin: 0;
 	}
 
-	.site-flash__link {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.35rem;
-		font-size: 0.88rem;
-		font-weight: 600;
-		color: var(--accent);
-		text-decoration: none;
-		padding: 0.45rem 0.65rem;
-		margin: 0 -0.65rem;
-		border-radius: 0.55rem;
-		transition:
-			background 0.15s ease,
-			color 0.15s ease;
+	.site-flash :global(a) {
+		color: inherit;
+		font-weight: 700;
 	}
-
-	.site-flash__link:hover {
-		background: color-mix(in srgb, var(--accent) 10%, transparent);
-		color: color-mix(in srgb, var(--accent) 85%, var(--joy));
-	}
-
-	.site-flash__link-arrow {
-		font-size: 1rem;
-		color: var(--joy);
-		transition: transform 0.15s ease;
-	}
-
-	.site-flash__link:hover .site-flash__link-arrow {
-		transform: translateX(2px);
-	}
-
 </style>

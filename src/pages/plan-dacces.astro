@@ -16,59 +16,44 @@ const hasMapboxToken = mapboxToken.length > 0;
 	title="Plan d'accès — Bouffons Bios"
 	description="Marché de la Croix de Chavaux, Montreuil"
 	current="plan"
-	mainClass="site-main--narrow"
 >
-	<article class="plan-page">
-		<h1>Plan d’accès</h1>
+	<h1 class="page-title">Plan d’accès</h1>
 
-		<section class="plan-card plan-card--address" aria-labelledby="plan-adr-title">
-			<h2 id="plan-adr-title" class="plan-card__title">Lieu</h2>
-			<p class="plan-card__lead">
-				<strong>Halle du marché — place du marché Croix de Chavaux</strong><br />
+	<div class="ways">
+		<section aria-labelledby="plan-adr-title">
+			<h2 id="plan-adr-title">Lieu</h2>
+			<p>
+				<strong>Halle du marché, place du marché Croix de Chavaux</strong><br />
 				93100 Montreuil
 			</p>
 		</section>
-
-		<section class="plan-card plan-card--transit" aria-labelledby="plan-transit-title">
-			<h2 id="plan-transit-title" class="plan-card__title">Transports en commun</h2>
-			<div class="plan-transit-wrap">
-				<TransitBadges />
-			</div>
-			<p class="plan-card__note">
-				<strong>Métro</strong> ligne 9, station <strong>Croix de Chavaux</strong>, sortie <strong>5, Place du marché</strong>.
+		<section aria-labelledby="plan-transit-title">
+			<h2 id="plan-transit-title">Transports en commun</h2>
+			<TransitBadges />
+			<p>
+				<strong>Métro</strong> ligne 9, station <strong>Croix de Chavaux</strong>, sortie
+				<strong>5, Place du marché</strong>.
 			</p>
 		</section>
+	</div>
 
-		<section class="plan-map-section" aria-labelledby="plan-map-title">
-			<h2 id="plan-map-title" class="plan-map-section__title">Carte</h2>
-
-			<div class="map-live">
-				<div
-					id="map-acces"
-					class="map-acces-inner"
-					role="region"
-					aria-label="Carte — Croix de Chavaux, métro, bus et halle du marché"
-					data-style={MAPBOX_STYLE}
-					data-mapbox-token={mapboxToken}
-				>
-				</div>
-				{!hasMapboxToken && (
-					<p class="map-live-fallback map-live-fallback--token">
-						Carte interactive&nbsp;: ajoutez <code>PUBLIC_MAPBOX_ACCESS_TOKEN</code> au Worker Cloudflare
-						(variables) et dans un <code>.env</code> local pour le dev — voir README.
-					</p>
-				)}
-				<p class="map-live-fallback map-live-fallback--osm">
-					<a
-						href="https://www.openstreetmap.org/#map=17/48.8582/2.4360"
-						rel="noopener noreferrer"
-					>
-						Ouvrir la zone sur OpenStreetMap
-					</a>
-				</p>
-			</div>
-		</section>
-	</article>
+	<div class="map-live">
+		<div
+			id="map-acces"
+			class="map-acces-inner"
+			role="region"
+			aria-label="Carte — Croix de Chavaux, métro, bus et halle du marché"
+			data-style={MAPBOX_STYLE}
+			data-mapbox-token={mapboxToken}
+		>
+		</div>
+		<div class="map-live-fallback">
+			{!hasMapboxToken && <p>La carte interactive n’est pas disponible pour le moment.</p>}
+			<a href="https://www.openstreetmap.org/#map=17/48.8582/2.4360" rel="noopener noreferrer">
+				Ouvrir la zone sur OpenStreetMap
+			</a>
+		</div>
+	</div>
 </Layout>
 
 <script>
@@ -191,7 +176,7 @@ const hasMapboxToken = mapboxToken.length > 0;
 				source: 'transit',
 				filter: ['==', ['get', 'kind'], 'walk'],
 				paint: {
-					'line-color': '#35624a',
+					'line-color': '#2f5a1f',
 					'line-width': ['interpolate', ['linear'], ['zoom'], 14, 3, 18, 6],
 					'line-dasharray': [1.6, 1.1],
 					'line-opacity': 0.92,
@@ -314,7 +299,7 @@ const hasMapboxToken = mapboxToken.length > 0;
 					filter: ['==', ['get', 'kind'], 'venue'],
 					paint: {
 						'circle-radius': ['interpolate', ['linear'], ['zoom'], 14, 9, 18, 14],
-						'circle-color': '#c9892e',
+						'circle-color': '#c4161d',
 						'circle-stroke-width': 3,
 						'circle-stroke-color': '#fff7ed',
 					},
@@ -354,179 +339,88 @@ const hasMapboxToken = mapboxToken.length > 0;
 </script>
 
 <style>
-	.plan-page h1 {
-		margin-top: 0;
-		margin-bottom: 1rem;
-		font-family: var(--font-display, Georgia, serif);
-		font-weight: 800;
-		letter-spacing: -0.02em;
+	.ways {
+		display: grid;
+		gap: 2rem 3rem;
+		margin-block: 2.5rem;
 	}
 
-	.plan-card {
-		margin: 0 0 1.25rem;
-		padding: 1rem 1.05rem 1.1rem;
-		border-radius: 0.9rem;
-		border: 1px solid color-mix(in srgb, var(--border) 75%, var(--accent-nature));
-		background: linear-gradient(
-			165deg,
-			color-mix(in srgb, var(--joy) 8%, var(--bg)),
-			color-mix(in srgb, var(--accent-nature) 5%, var(--bg)) 100%
-		);
-		box-shadow: 0 1px 0 color-mix(in srgb, var(--joy) 10%, transparent) inset;
+	.ways section {
+		padding-top: 0.9rem;
+		border-top: 3px solid var(--ink);
 	}
 
-	.plan-card__title {
-		margin: 0 0 0.5rem;
-		font-family: var(--font-body, system-ui, sans-serif);
-		font-size: 0.72rem;
-		font-weight: 800;
-		letter-spacing: 0.12em;
-		text-transform: uppercase;
-		color: var(--accent-nature, #35624a);
+	h2 {
+		margin-bottom: 0.75rem;
+		font-size: 1.6rem;
+		color: var(--green);
 	}
 
-	.plan-card__lead {
+	.ways p {
 		margin: 0;
-		font-size: 0.95rem;
-		line-height: 1.55;
-		color: var(--fg);
 	}
 
-	.plan-card__hint {
-		margin: 0 0 0.65rem;
-		font-size: 0.8rem;
-		color: var(--muted);
-		line-height: 1.45;
-	}
-
-	.plan-transit-wrap {
-		padding: 0.65rem 0.75rem;
-		border-radius: 0.65rem;
-		background: color-mix(in srgb, var(--bg) 72%, transparent);
-		border: 1px solid color-mix(in srgb, var(--border) 88%, var(--accent-nature));
+	.ways :global(.transit) {
 		margin-bottom: 0.75rem;
 	}
 
-	.plan-card__note {
-		margin: 0;
-		font-size: 0.86rem;
-		line-height: 1.5;
-		color: var(--muted);
-	}
-
-	.plan-map-section__title {
-		margin: 0 0 0.85rem;
-		font-family: var(--font-body, system-ui, sans-serif);
-		font-size: 0.72rem;
-		font-weight: 800;
-		letter-spacing: 0.12em;
-		text-transform: uppercase;
-		color: var(--accent-nature, #35624a);
+	@media (min-width: 48rem) {
+		.ways {
+			grid-template-columns: 1fr 1fr;
+		}
 	}
 
 	.map-live {
 		position: relative;
-		width: 100%;
-		height: min(58vh, 520px);
-		min-height: 320px;
-		margin: 0 0 0.5rem;
-		border-radius: 0.9rem;
+		height: clamp(22rem, 65vh, 38rem);
 		overflow: hidden;
-		border: 1px solid color-mix(in srgb, var(--border) 65%, var(--accent-nature));
-		box-shadow:
-			0 2px 16px color-mix(in srgb, var(--fg) 6%, transparent),
-			0 0 0 1px color-mix(in srgb, var(--joy) 10%, transparent) inset;
-		z-index: 0;
-		background: #e8e4dc;
+		border: 3px solid var(--ink);
+		border-radius: 0.4rem;
+		background: #eef1e6;
 	}
 
 	.map-acces-inner {
 		position: absolute;
 		inset: 0;
-		width: 100%;
-		height: 100%;
-		z-index: 2;
-	}
-
-	.map-live :global(.mapboxgl-ctrl-bottom-right) {
-		display: flex;
-		align-items: flex-end;
-		gap: 0.25rem;
-	}
-
-	.map-live :global(.mapboxgl-ctrl-attrib) {
-		font-size: 0.62rem;
-		background: color-mix(in srgb, #f6f1e8 94%, transparent) !important;
-		border-radius: 0.25rem;
-	}
-
-	.map-live :global(.mapboxgl-ctrl-group button) {
-		background: #fff;
-		color: #1a1a1a;
 	}
 
 	.map-live-fallback {
 		position: absolute;
 		inset: 0;
-		margin: 0;
 		display: flex;
+		flex-direction: column;
 		align-items: center;
 		justify-content: center;
-		padding: 1rem;
-		background: #e8e4dc;
-		font-size: 0.95rem;
-		z-index: 3;
-		pointer-events: none;
+		gap: 0.5rem;
+		padding: 1.25rem;
 		text-align: center;
 	}
 
-	.map-live-fallback--osm {
-		pointer-events: none;
+	.map-live-fallback p {
+		margin: 0;
 	}
 
 	.map-live-fallback a {
-		pointer-events: auto;
-		font-weight: 600;
-		color: var(--accent);
+		font-weight: 700;
 	}
 
-	.map-live-fallback--token {
-		font-size: 0.88rem;
-		color: var(--muted, #5a5c52);
-		padding: 1.25rem;
-	}
-
-	.map-live :global(.mapbox-popup-content) {
-		border-radius: 0.5rem;
-		padding: 0.65rem 0.75rem;
-	}
-
-	.map-live :global(.plan-map-popup .mapboxgl-popup-content) {
-		box-shadow: 0 8px 28px color-mix(in srgb, var(--fg) 12%, transparent);
-	}
-
-	.map-live :global(.mapbox-popup-inner) {
-		font-size: 0.86rem;
-		line-height: 1.4;
-		color: var(--fg, #1c221c);
+	.map-live :global(.mapboxgl-popup-content) {
+		padding: 0.8rem 1rem;
+		color: var(--ink);
+		font: 0.95rem/1.4 var(--font-body);
 	}
 
 	.map-live :global(.mapbox-popup-inner strong) {
-		font-size: 0.92rem;
 		display: block;
-		margin-bottom: 0.15rem;
 	}
 
 	.map-live :global(.mapbox-popup-inner p) {
-		margin: 0.4rem 0 0;
-		color: var(--muted, #5a5c52);
-		font-size: 0.84rem;
+		margin: 0.35rem 0 0;
+		color: var(--muted);
 	}
 
 	.map-live :global(.mapbox-popup-ref) {
-		font-size: 0.8rem;
-		font-weight: 800;
+		font-weight: 700;
 		color: #003189;
-		margin-top: 0.1rem;
 	}
 </style>
