@@ -1,11 +1,11 @@
 {
   "block": {
     "heading": "Ils parlent de nous !",
-    "intro": "Articles, blogs et agendas qui ont relayé le marché ou l’association — merci à elles et eux.",
+    "intro": "Articles, blogs et agendas qui ont relayé le marché ou l’association, merci à elles et eux.",
     "items": [
       {
         "source": "Paris-Bistro",
-        "title": "21ᵉ marché des vins bio — samedi 9 mai 2026 à Montreuil",
+        "title": "21ᵉ marché des vins bio, samedi 9 mai 2026 à Montreuil",
         "href": "https://www.paris-bistro.com/event/21eme-marche-des-vins-bio-samedi-9-mai-2026-a-montreuil"
       },
       {
@@ -25,7 +25,7 @@
       },
       {
         "source": "Paperblog",
-        "title": "13ᵉ salon des vins bio de Montreuil — organisé par Bouffons Bio",
+        "title": "13ᵉ salon des vins bio de Montreuil, organisé par Bouffons Bio",
         "href": "https://www.paperblog.fr/7506850/sauvons-le-climat-buvons-bio-21-mars-2015-13eme-salon-des-vins-bio-de-montreuil-organise-par-bouffons-bio/"
       },
       {

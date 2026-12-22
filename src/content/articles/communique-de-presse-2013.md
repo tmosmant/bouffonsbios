@@ -1,6 +1,6 @@
 ---
 slug: communique-de-presse-2013
-title: 11ᵉ marché — 16 mars 2013
+title: 11ᵉ marché, 16 mars 2013
 date: 2013-02-23
 category: Communiqués de presse
 ---

@@ -1,6 +1,6 @@
 ---
 slug: communique-de-presse-2010
-title: 8ᵉ marché — développement buvable (20 mars 2010)
+title: 8ᵉ marché, « développement buvable » (20 mars 2010)
 date: 2010-03-16
 category: Communiqués de presse
 ---

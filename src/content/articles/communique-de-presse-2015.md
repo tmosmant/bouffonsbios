@@ -1,6 +1,6 @@
 ---
 slug: communique-de-presse-2015
-title: 13ᵉ marché — Sauvons le climat, buvons bio (21 mars)
+title: 13ᵉ marché, « Sauvons le climat, buvons bio » (21 mars)
 date: 2015-02-23
 category: Communiqués de presse
 ---

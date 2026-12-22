@@ -1,6 +1,6 @@
 ---
 slug: communique-de-presse-2008
-title: 6ᵉ édition — Sous les pavés, la cave ! (22 mars)
+title: 6ᵉ édition, « Sous les pavés, la cave ! » (22 mars)
 date: 2008-02-15
 category: Communiqués de presse
 ---

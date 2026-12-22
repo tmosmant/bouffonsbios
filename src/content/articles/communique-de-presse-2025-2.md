@@ -1,6 +1,6 @@
 ---
 slug: communique-de-presse-2025-2
-title: Populaire toujours, populiste jamais — 20ᵉ marché (10 mai 2025)
+title: « Populaire toujours, populiste jamais », 20ᵉ marché (10 mai 2025)
 date: 2025-04-22
 category: Communiqués de presse
 ---

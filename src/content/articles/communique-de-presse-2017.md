@@ -1,6 +1,6 @@
 ---
 slug: communique-de-presse-2017
-title: 15ᵉ marché — populaire toujours (18 mars 2017)
+title: 15ᵉ marché, « populaire toujours » (18 mars 2017)
 date: 2017-02-26
 category: Communiqués de presse
 ---

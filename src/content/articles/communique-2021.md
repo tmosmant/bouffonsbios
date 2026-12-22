@@ -1,6 +1,6 @@
 ---
 slug: communique-2021
-title: 19ᵉ marché — 13 novembre 2021
+title: 19ᵉ marché, 13 novembre 2021
 date: 2021-10-25
 category: Communiqués de presse
 ---

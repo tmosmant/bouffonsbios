@@ -1,6 +1,6 @@
 ---
 slug: communique-de-presse-2019
-title: 17ᵉ marché — 16 mars 2019
+title: 17ᵉ marché, 16 mars 2019
 date: 2019-02-07
 category: Communiqués de presse
 ---

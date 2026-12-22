@@ -1,6 +1,6 @@
 ---
 slug: communique-de-presse-2012
-title: 10ᵉ marché — 17 mars 2012
+title: 10ᵉ marché, 17 mars 2012
 date: 2012-03-01
 category: Communiqués de presse
 ---

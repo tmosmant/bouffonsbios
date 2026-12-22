@@ -4,7 +4,7 @@ import { env } from 'cloudflare:workers';
 import type { APIRoute } from 'astro';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-/** Caractères typiquement utilisés pour du HTML/JS — refusés dans e-mail et nom. */
+/** Caractères typiquement utilisés pour du HTML/JS, refusés dans e-mail et nom. */
 const TEXT_FORBIDDEN = /[\x00-\x1f<>"'`\\]/;
 const NAME_MAX = 120;
 /** Sources connues (formulaire) ; évite d’injecter du bruit arbitraire en base via ?source= */
@@ -34,7 +34,7 @@ export const POST: APIRoute = async ({ request }) => {
 	}
 
 	if (!db) {
-		return json({ error: 'Service indisponible — base de données non configurée.' }, 503);
+		return json({ error: 'Service indisponible : base de données non configurée.' }, 503);
 	}
 
 	let email: string;

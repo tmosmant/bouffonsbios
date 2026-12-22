@@ -1,6 +1,6 @@
 ---
 slug: communiques-de-presse-2025-1
-title: On n'y croyait plus — 20ᵉ marché aux vins bio (10 mai, Croix de Chavaux)
+title: « On n'y croyait plus », 20ᵉ marché aux vins bio (10 mai, Croix de Chavaux)
 date: 2025-03-28
 category: Communiqués de presse
 ---

@@ -1,6 +1,6 @@
 ---
 slug: communique-de-presse-2005
-title: 3ᵉ marché vins bio — 25 mars 2005
+title: 3ᵉ marché vins bio, 25 mars 2005
 date: 2005-01-28
 category: Communiqués de presse
 ---

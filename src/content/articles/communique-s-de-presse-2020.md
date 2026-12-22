@@ -1,6 +1,6 @@
 ---
 slug: communique-s-de-presse-2020
-title: Marché 2020 — report Croix de Chavaux (mars)
+title: Marché 2020, report Croix de Chavaux (mars)
 date: 2020-03-29
 category: Communiqués de presse
 ---

@@ -1,6 +1,6 @@
 ---
 slug: communique-de-presse-2016
-title: 14ᵉ marché — 19 mars 2016
+title: 14ᵉ marché, 19 mars 2016
 date: 2016-02-10
 category: Communiqués de presse
 ---

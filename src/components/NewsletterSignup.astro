@@ -101,7 +101,7 @@ const formId = `newsletter-form-${source.replace(/[^a-z0-9]/gi, '-')}`;
 				}
 
 				if (data.alreadySubscribed) {
-					setStatus('Cette adresse est déjà inscrite — à bientôt !', 'info');
+					setStatus('Cette adresse est déjà inscrite, à bientôt !', 'info');
 				} else {
 					setStatus('Inscription confirmée, merci !', 'success');
 					form.reset();

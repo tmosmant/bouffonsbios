@@ -1,10 +1,10 @@
 {
   "hero": {
-    "ogTitle": "Marché des vins bio de Montreuil — Samedi 9 mai 2026 · Montreuil · Croix de Chavaux",
+    "ogTitle": "Marché des vins bio de Montreuil · Samedi 9 mai 2026 · Montreuil · Croix de Chavaux",
     "ctaPrimaryLabel": "Tous les articles",
     "ogImage": "/uploads/2026.jpg",
     "badge": "21ᵉ édition",
-    "ogDescription": "Samedi 9 mai 2026, 10h–19h — sous la halle du marché, Croix de Chavaux (Montreuil). Plus de cinquante vignerons en agriculture biologique, biodynamie et vins nature, de la France à l’Italie et la Géorgie. Entrée 5 €, verre gravé offert. Le rendez-vous convivial du vin vivant à l’est de Paris — 21ᵉ édition, par l’association Bouffons Bios.",
+    "ogDescription": "Samedi 9 mai 2026, 10h–19h, sous la halle du marché, Croix de Chavaux (Montreuil). Plus de cinquante vignerons en agriculture biologique, biodynamie et vins nature, de la France à l’Italie et la Géorgie. Entrée 5 €, verre gravé offert. Le rendez-vous convivial du vin vivant à l’est de Paris, 21ᵉ édition, par l’association Bouffons Bios.",
     "titleLine1": "Marché des vins bio",
     "ogImageAlt": "",
     "titleLine2": "Montreuil · Croix de Chavaux",
@@ -24,7 +24,7 @@
       {
         "term": "Entrée",
         "line1": "5 €",
-        "line2": "— verre gravé offert"
+        "line2": "(verre gravé offert)"
       }
     ],
     "legalMarkdown": "*Si l’abus d’alcool est dangereux pour la santé, le vin bio est une fête pour l’esprit.*",
@@ -34,11 +34,11 @@
     "hours": "10h–19h",
     "ctaSecondaryLabel": "Plan d’accès",
     "metaTitle": "Bouffons Bios",
-    "programMarkdown": "**40+ vignerons** venus de **France** et de **Géorgie** — bio, biodynamique, naturel et convivialité à chaque stand.",
+    "programMarkdown": "**40+ vignerons** venus de **France** et de **Géorgie** : bio, biodynamique, naturel et convivialité à chaque stand.",
     "infosTitle": "Infos pratiques",
     "orgMarkdown": "Organisé par l’association Bouffons Bios · [Contact](/contact/) · Daniel Mosmant [06 76 69 25 98](tel:+33676692598)",
     "programTitle": "Au programme",
-    "metaDescription": "Marché des vins bio à Montreuil — Croix de Chavaux. Dates, infos pratiques et actualités.",
+    "metaDescription": "Marché des vins bio à Montreuil, Croix de Chavaux. Dates, infos pratiques et actualités.",
     "participantsTitle": "Participants 2026",
     "participantsIcon": "◇",
     "ctaPrimaryHref": "/articles/",

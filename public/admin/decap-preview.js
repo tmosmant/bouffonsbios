@@ -80,12 +80,12 @@
 		'<span class="dcp-transit-badge dcp-transit-badge--bus" style="--tbg:#662483;--tfg:#ffffff" title="Bus ligne 202">202</span>' +
 		'</div></div>';
 
-	/** Même règle que sur le site : ligne 2 collée si elle commence par — / – / «- » */
+	/** Même règle que sur le site : ligne 2 collée si elle commence par une parenthèse ou un tiret */
 	function dcpInfoLine2SameRow(line2) {
 		if (line2 == null || !String(line2).trim()) return false;
 		var s = String(line2).trimStart();
 		var c = s.codePointAt(0);
-		return c === 0x2014 || c === 0x2013 || /^-\s/.test(s);
+		return s.startsWith('(') || c === 0x2014 || c === 0x2013 || /^-\s/.test(s);
 	}
 
 	var dcpContactEmailIcon = h(
@@ -333,7 +333,7 @@
 					'p',
 					{ className: 'dcp-flash-meta' },
 					enabled ? h('span', { className: 'dcp-flash-on' }, 'Affiché sur le site') : h('span', { className: 'dcp-flash-off' }, 'Désactivé (invisible)'),
-					' — ',
+					' · ',
 					allPages ? 'Toutes les pages' : 'Accueil seulement',
 				),
 				h(
@@ -511,7 +511,7 @@
 							h('img', {
 								className: 'dcp-hero-banner-img',
 								src: '/uploads/bandeau.jpg',
-								alt: 'Bannière illustrée — ambiance marché de vins bio Bouffons Bios',
+								alt: 'Bannière illustrée, ambiance marché de vins bio Bouffons Bios',
 								width: 1696,
 								height: 624,
 								loading: 'lazy',

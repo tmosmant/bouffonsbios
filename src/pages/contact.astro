@@ -63,33 +63,41 @@ const telHref = `tel:${c.phoneTel.replace(/\s/g, '')}`;
 		font-size: 1.2rem;
 	}
 
-	/* Deux lignes de lettrage, comme en bas d'une affiche */
 	.ways {
-		border-bottom: 3px solid var(--ink);
+		display: grid;
+		gap: 1rem;
 	}
 
+	/* Le lettrage suit la largeur de l'encart : ni l'adresse ni le numéro ne se coupent. */
 	.ways a {
+		container-type: inline-size;
 		display: grid;
-		gap: 0.25rem 2rem;
-		padding-block: clamp(1.25rem, 3vw, 2rem);
-		border-top: 3px solid var(--ink);
+		align-content: start;
+		gap: 0.5rem;
+		padding: clamp(1.5rem, 4vw, 2.5rem);
+		border-radius: 0.4rem;
+		background: var(--yellow);
 		color: var(--ink);
 		text-decoration: none;
-		transition: background-color 0.18s;
+	}
+
+	.ways a + a {
+		background: var(--green);
+		color: var(--paper);
 	}
 
 	.ways strong {
-		color: var(--red);
-		font: 900 clamp(1.75rem, 8.2vw, 4.5rem) / 1 var(--font-display);
-		white-space: nowrap;
+		font: 900 min(10cqi, 3rem) / 1.1 var(--font-display);
+		overflow-wrap: anywhere;
 	}
 
 	.ways a + a strong {
-		color: var(--green);
+		font-size: min(13cqi, 3rem);
 	}
 
-	.ways a:hover {
-		background: var(--yellow);
+	.ways a:hover strong {
+		text-decoration: underline;
+		text-decoration-thickness: 3px;
 	}
 
 	.note {
@@ -128,10 +136,9 @@ const telHref = `tel:${c.phoneTel.replace(/\s/g, '')}`;
 		font-weight: 700;
 	}
 
-	@media (min-width: 56rem) {
-		.ways a {
-			grid-template-columns: 8rem 1fr auto;
-			align-items: baseline;
+	@media (min-width: 44rem) {
+		.ways {
+			grid-template-columns: 1.2fr 1fr;
 		}
 	}
 </style>

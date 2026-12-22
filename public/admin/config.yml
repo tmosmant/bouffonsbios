@@ -31,7 +31,7 @@ collections:
     label_singular: Article
     folder: src/content/articles
     # Liste admin : titre + date du front matter (même source que le YAML dans le fichier).
-    summary: "{{title}} — {{date | date('DD/MM/YYYY')}}"
+    summary: "{{title}} · {{date | date('DD/MM/YYYY')}}"
     preview_path: "/articles/{{slug}}/"
     create: true
     slug: "{{slug}}"
@@ -77,7 +77,7 @@ collections:
       # Ne pas nommer un champ de liste « label » : Decap ne charge pas les entrées (conflit interne).
       - label: Barre de navigation
         name: navigation
-        summary: "Liens du bandeau — ordre, libellés, URL"
+        summary: "Liens du bandeau, ordre, libellés, URL"
         file: src/content/navigation.json
         format: json
         fields:
@@ -97,7 +97,7 @@ collections:
                 summary: "{{fields.title}} → {{fields.href}}"
                 fields:
                   - label: Identifiant technique
-                    hint: "highlight, articles, manifeste, contact, plan — aligné avec le code des pages."
+                    hint: "highlight, articles, manifeste, contact, plan, aligné avec le code des pages."
                     name: id
                     widget: string
                   - label: Texte affiché dans le menu
@@ -114,7 +114,7 @@ collections:
 
       - label: Bandeau d’annonces
         name: flash
-        summary: "Texte court, lien optionnel — accueil seul ou toutes les pages"
+        summary: "Texte court, lien optionnel, accueil seul ou toutes les pages"
         file: src/content/flash.json
         format: json
         fields:
@@ -134,20 +134,20 @@ collections:
                 widget: boolean
                 default: false
               - label: Titre du bloc
-                hint: "Optionnel — laissez vide pour un bandeau sans titre."
+                hint: "Optionnel, laissez vide pour un bandeau sans titre."
                 name: title
                 widget: string
                 required: false
               - label: Texte
-                hint: "Markdown — **gras**, [lien](url), paragraphes séparés par une ligne vide."
+                hint: "Markdown, **gras**, [lien](url), paragraphes séparés par une ligne vide."
                 name: bodyMarkdown
                 widget: markdown
-              - label: Bouton / lien — libellé
-                hint: "Optionnel — avec l’URL ci-dessous."
+              - label: Bouton / lien, libellé
+                hint: "Optionnel, avec l’URL ci-dessous."
                 name: linkLabel
                 widget: string
                 required: false
-              - label: Bouton / lien — URL
+              - label: Bouton / lien, URL
                 hint: "Ex. /articles/… ou https://…"
                 name: linkHref
                 widget: string
@@ -171,22 +171,22 @@ collections:
               - label: Description (résumé pour Google)
                 name: metaDescription
                 widget: text
-              - label: "Open Graph — titre du partage"
+              - label: "Open Graph, titre du partage"
                 hint: "Facebook, WhatsApp, Bluesky… Laisser vide pour un titre auto (marché + date + lieu)."
                 name: ogTitle
                 widget: string
                 required: false
-              - label: "Open Graph — texte du partage"
+              - label: "Open Graph, texte du partage"
                 hint: "Deux ou trois phrases. Vide = texte proposé automatiquement à partir du héros."
                 name: ogDescription
                 widget: text
                 required: false
-              - label: "Open Graph — image"
+              - label: "Open Graph, image"
                 hint: "Grande image (idéalement ≥ 1200 px de large). Vide = affiche par défaut du site."
                 name: ogImage
                 widget: image
                 required: false
-              - label: "Open Graph — description de l’image"
+              - label: "Open Graph, description de l’image"
                 hint: "Pour l’accessibilité et les aperçus. Vide = libellé basé sur le titre du marché."
                 name: ogImageAlt
                 widget: string
@@ -205,38 +205,38 @@ collections:
               - label: Horaires
                 name: hours
                 widget: string
-              - label: Titre principal — ligne 1
+              - label: Titre principal, ligne 1
                 name: titleLine1
                 widget: string
-              - label: Titre principal — ligne 2 (sous-titre)
+              - label: Titre principal, ligne 2 (sous-titre)
                 name: titleLine2
                 widget: string
               - label: Slogan sous le titre
-                hint: "Markdown léger — *italique* avec une étoile"
+                hint: "Markdown léger, *italique* avec une étoile"
                 name: taglineMarkdown
                 widget: text
-              - label: Lien liste participants — URL
+              - label: Lien liste participants, URL
                 name: participantsHref
                 widget: string
-              - label: Lien participants — titre
+              - label: Lien participants, titre
                 name: participantsTitle
                 widget: string
-              - label: Lien participants — sous-texte
+              - label: Lien participants, sous-texte
                 name: participantsHint
                 widget: string
-              - label: Lien participants — caractère icône
+              - label: Lien participants, caractère icône
                 hint: "Un seul caractère, ex. ◇"
                 name: participantsIcon
                 widget: string
                 default: ◇
-              - label: Encadré « programme » — titre
+              - label: Encadré « programme », titre
                 name: programTitle
                 widget: string
-              - label: Encadré « programme » — texte
+              - label: Encadré « programme », texte
                 hint: "**gras** avec double étoile"
                 name: programMarkdown
                 widget: text
-              - label: Encadré infos pratiques — titre
+              - label: Encadré infos pratiques, titre
                 name: infosTitle
                 widget: string
               - label: Lignes infos pratiques
@@ -251,7 +251,7 @@ collections:
                     name: line1
                     widget: string
                   - label: Ligne secondaire (style discret)
-                    hint: "Si la ligne commence par — ou –, elle reste sur la même ligne que la principale (ex. prix + précision)."
+                    hint: "Si la ligne commence par une parenthèse, elle reste sur la même ligne que la principale (ex. prix + précision)."
                     name: line2
                     widget: string
                     required: false
@@ -260,19 +260,19 @@ collections:
                 name: legalMarkdown
                 widget: text
               - label: Ligne organisateur / contact
-                hint: "Markdown — [libellé](/chemin/) et [téléphone](tel:+33…)"
+                hint: "Markdown, [libellé](/chemin/) et [téléphone](tel:+33…)"
                 name: orgMarkdown
                 widget: text
-              - label: Bouton principal — libellé
+              - label: Bouton principal, libellé
                 name: ctaPrimaryLabel
                 widget: string
-              - label: Bouton principal — lien
+              - label: Bouton principal, lien
                 name: ctaPrimaryHref
                 widget: string
-              - label: Bouton secondaire — libellé
+              - label: Bouton secondaire, libellé
                 name: ctaSecondaryLabel
                 widget: string
-              - label: Bouton secondaire — lien
+              - label: Bouton secondaire, lien
                 name: ctaSecondaryHref
                 widget: string
 
@@ -302,7 +302,7 @@ collections:
                 widget: string
                 default: Contact
               - label: Texte d'introduction
-                hint: "Markdown simple — ex. **en gras**"
+                hint: "Markdown simple, ex. **en gras**"
                 name: leadMarkdown
                 widget: markdown
               - label: Adresse e-mail
@@ -380,7 +380,7 @@ collections:
                 widget: string
                 default: Manifeste
               - label: Sous-titre (chapô)
-                hint: "Une ou deux phrases — apparaît sous le titre principal"
+                hint: "Une ou deux phrases, apparaît sous le titre principal"
                 name: subtitle
                 widget: text
               - label: Texte du manifeste
@@ -391,7 +391,7 @@ collections:
                 name: signature
                 widget: text
 
-      - label: Presse — ils parlent de nous
+      - label: Presse, ils parlent de nous
         name: presse
         summary: "Titre, introduction, liste des liens médias"
         file: src/content/presse.json
@@ -412,7 +412,7 @@ collections:
               - label: Liens presse
                 name: items
                 widget: list
-                summary: "{{fields.source}} — {{fields.title}}"
+                summary: "{{fields.source}} · {{fields.title}}"
                 fields:
                   - label: Média / site
                     name: source

@@ -24,7 +24,7 @@ const posters = label === 'Affiches' ? await getPosters() : [];
 const listed = posts.filter((post) => !posters.some((poster) => poster.id === post.id));
 ---
 
-<Layout title={`${label} — Articles — Bouffons Bios`} description={`Articles : ${label}`} current="articles">
+<Layout title={`${label} · Articles · Bouffons Bios`} description={`Articles : ${label}`} current="articles">
 	<h1 class="page-title">{label}</h1>
 	<CategoryNav current={label} />
 	{

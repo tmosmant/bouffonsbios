@@ -1,6 +1,6 @@
 ---
 slug: communique-de-presse-2017-2
-title: 16ᵉ marché — 17 mars 2018
+title: 16ᵉ marché, 17 mars 2018
 date: 2018-03-03
 category: Communiqués de presse
 ---

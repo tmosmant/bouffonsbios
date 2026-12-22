@@ -1,7 +1,7 @@
 {
   "page": {
     "asideTitle": "À voir aussi",
-    "footnote": "Pas de formulaire sur le site — l'e-mail ou l'appel restent les moyens les plus simples pour nous joindre.",
+    "footnote": "Pas de formulaire sur le site : l'e-mail ou l'appel restent les moyens les plus simples pour nous joindre.",
     "asideLinks": [
       {
         "label": "Plan d'accès",
@@ -23,12 +23,12 @@
     "emailHint": "Ouvre votre messagerie",
     "emailCardLabel": "E-mail",
     "eyebrow": "Association",
-    "leadMarkdown": "Questions sur le **marché des vins bio**, les participations vignerons ou l'organisation ? Écrivez-nous ou appelez — nous répondons avec plaisir.",
+    "leadMarkdown": "Questions sur le **marché des vins bio**, les participations vignerons ou l'organisation ? Écrivez-nous ou appelez, nous répondons avec plaisir.",
     "phoneTel": "+33676692598",
-    "metaTitle": "Contact — Bouffons Bios",
+    "metaTitle": "Contact · Bouffons Bios",
     "phoneHint": "+33 6 76 69 25 98",
     "phoneCardLabel": "Téléphone",
-    "metaDescription": "Contacter l'association Bouffons Bios — marché des vins bio à Montreuil",
+    "metaDescription": "Contacter l'association Bouffons Bios, marché des vins bio à Montreuil",
     "email": "bouffonsbios@gmail.com",
     "phoneContactName": "Daniel Mosmant"
   }

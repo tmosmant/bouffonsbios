@@ -1,6 +1,6 @@
 ---
 slug: communique-de-presse-2011
-title: 9ᵉ marché — 19 mars 2011
+title: 9ᵉ marché, 19 mars 2011
 date: 2011-03-06
 category: Communiqués de presse
 ---

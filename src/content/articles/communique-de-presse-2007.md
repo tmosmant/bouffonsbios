@@ -1,6 +1,6 @@
 ---
 slug: communique-de-presse-2007
-title: 5ᵉ marché vins bio — nouvelle tournée, 24 mars 2007
+title: 5ᵉ marché vins bio, nouvelle tournée, 24 mars 2007
 date: 2007-03-13
 category: Communiqués de presse
 ---

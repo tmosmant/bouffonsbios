@@ -1,6 +1,6 @@
 ---
 slug: communique-de-presse-2014
-title: 12ᵉ marché — 22 mars 2014
+title: 12ᵉ marché, 22 mars 2014
 date: 2014-02-19
 category: Communiqués de presse
 ---

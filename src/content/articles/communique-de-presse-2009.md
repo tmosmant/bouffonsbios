@@ -1,6 +1,6 @@
 ---
 slug: communique-de-presse-2009
-title: 7ᵉ marché — Guerre à la crise (21 mars 2009)
+title: 7ᵉ marché, « Guerre à la crise » (21 mars 2009)
 date: 2009-02-25
 category: Communiqués de presse
 ---
