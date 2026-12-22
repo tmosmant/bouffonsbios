@@ -10,11 +10,24 @@ const LEGACY_REDIRECTS: Record<string, string> = {
 	'/articles/affiches-2003-2020/': '/articles/categorie/affiches/',
 };
 
-export const onRequest = defineMiddleware((context, next) => {
+/** Mêmes en-têtes que `public/_headers`, qui ne s’applique qu’aux fichiers statiques. */
+const SECURITY_HEADERS: Record<string, string> = {
+	'Strict-Transport-Security': 'max-age=31536000',
+	'Content-Security-Policy': "frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self'",
+	'X-Frame-Options': 'SAMEORIGIN',
+	'X-Content-Type-Options': 'nosniff',
+	'Referrer-Policy': 'strict-origin-when-cross-origin',
+};
+
+export const onRequest = defineMiddleware(async (context, next) => {
 	const path = context.url.pathname;
 	const target = LEGACY_REDIRECTS[path];
 	if (target) {
 		return context.redirect(target, 301);
 	}
-	return next();
+	const response = await next();
+	for (const [name, value] of Object.entries(SECURITY_HEADERS)) {
+		response.headers.set(name, value);
+	}
+	return response;
 });

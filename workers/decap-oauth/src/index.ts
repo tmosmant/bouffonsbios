@@ -17,6 +17,12 @@ interface GitHubEmailRow {
 	verified?: boolean;
 }
 
+/** Seules pages qui peuvent recevoir le jeton GitHub (là où /admin/ est servi). */
+const ADMIN_ORIGINS = ['https://bouffonsbios.org', 'https://www.bouffonsbios.org'];
+
+/** Lie le retour de GitHub au navigateur qui a commencé la connexion. */
+const STATE_COOKIE = '__Host-oauth_state';
+
 const GH_API_HEADERS = {
 	Accept: 'application/vnd.github+json',
 	'User-Agent': 'bouffonsbio-decap-oauth',
@@ -53,6 +59,19 @@ function randomState(): string {
 	return Array.from(buf, (b) => b.toString(16).padStart(2, '0')).join('');
 }
 
+function readCookie(request: Request, name: string): string {
+	for (const part of (request.headers.get('Cookie') ?? '').split(';')) {
+		const [key, ...value] = part.trim().split('=');
+		if (key === name) return value.join('=');
+	}
+	return '';
+}
+
+/** JSON intégrable dans un <script> : `</script>` ne peut pas en sortir. */
+function scriptJson(value: unknown): string {
+	return JSON.stringify(value).replace(/</g, '\\u003c');
+}
+
 function authRedirect(url: URL, env: Env): Response {
 	if (!env.GITHUB_OAUTH_ID || !env.GITHUB_OAUTH_SECRET) {
 		return new Response(
@@ -65,7 +84,7 @@ function authRedirect(url: URL, env: Env): Response {
 		return new Response('Invalid provider', { status: 400 });
 	}
 	const redirectUri = `https://${url.hostname}/callback?provider=github`;
-	const scope = 'public_repo,user,user:email';
+	const scope = 'public_repo,user:email';
 	const state = randomState();
 	const authorize = new URL('https://github.com/login/oauth/authorize');
 	authorize.searchParams.set('client_id', env.GITHUB_OAUTH_ID);
@@ -73,7 +92,14 @@ function authRedirect(url: URL, env: Env): Response {
 	authorize.searchParams.set('scope', scope);
 	authorize.searchParams.set('state', state);
 	authorize.searchParams.set('allow_signup', 'false');
-	return Response.redirect(authorize.toString(), 302);
+	return new Response(null, {
+		status: 302,
+		headers: {
+			Location: authorize.toString(),
+			'Set-Cookie': `${STATE_COOKIE}=${state}; Path=/; Max-Age=600; HttpOnly; Secure; SameSite=Lax`,
+			'Cache-Control': 'no-store',
+		},
+	});
 }
 
 async function exchangeCode(code: string, redirectUri: string, env: Env): Promise<string> {
@@ -101,69 +127,58 @@ async function exchangeCode(code: string, redirectUri: string, env: Env): Promis
 	return data.access_token;
 }
 
-function callbackHtml(
-	accessToken: string,
-	avatarMeta: { gravatarHash: string; avatarFallback: string },
-): Response {
-	const oauthPayload = { token: accessToken, provider: 'github' as const };
-	const embedded = JSON.stringify(oauthPayload);
-	const bbAvatar = JSON.stringify({
-		source: 'bouffonsbio-oauth',
-		type: 'bb-avatar',
-		hash: avatarMeta.gravatarHash,
-		fallback: avatarMeta.avatarFallback,
-	});
+/**
+ * Page de retour : répond à la fenêtre /admin/ qui a ouvert la connexion, et à elle seule.
+ * Un autre site peut ouvrir cette page, mais il ne reçoit jamais `messages`.
+ */
+function callbackPage(title: string, text: string, messages: unknown[]): Response {
+	const nonce = randomState();
 	const html = `<!DOCTYPE html>
 <html lang="fr">
-<head><meta charset="utf-8"><title>Connexion GitHub</title></head>
+<head><meta charset="utf-8"><title>${title}</title></head>
 <body>
-<p>Connexion… vous pouvez fermer cet onglet.</p>
-<script>
+<p>${text}</p>
+<script nonce="${nonce}">
 (function () {
-  var oauthPayload = ${embedded};
-  var bbAvatar = ${bbAvatar};
-  function onMessage() {
-    window.opener.postMessage('authorization:github:success:' + JSON.stringify(oauthPayload), '*');
-    try {
-      window.opener.postMessage(bbAvatar, '*');
-    } catch (e) {}
+  var opener = window.opener;
+  if (!opener) return;
+  var origins = ${scriptJson(ADMIN_ORIGINS)};
+  var messages = ${scriptJson(messages)};
+  function onMessage(e) {
+    if (e.source !== opener || origins.indexOf(e.origin) === -1) return;
     window.removeEventListener('message', onMessage);
+    messages.forEach(function (m) { opener.postMessage(m, e.origin); });
   }
-  window.addEventListener('message', onMessage, false);
-  window.opener.postMessage('authorizing:github', '*');
+  window.addEventListener('message', onMessage);
+  opener.postMessage('authorizing:github', '*');
 })();
 </script>
 </body>
 </html>`;
 	return new Response(html, {
-		headers: { 'Content-Type': 'text/html; charset=utf-8' },
+		headers: {
+			'Content-Type': 'text/html; charset=utf-8',
+			'Cache-Control': 'no-store',
+			'Content-Security-Policy': `default-src 'none'; script-src 'nonce-${nonce}'; base-uri 'none'; frame-ancestors 'none'`,
+			'Referrer-Policy': 'no-referrer',
+			'X-Content-Type-Options': 'nosniff',
+			'Set-Cookie': `${STATE_COOKIE}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax`,
+		},
 	});
 }
 
+function callbackSuccess(accessToken: string, gravatarHash: string, avatarFallback: string): Response {
+	const payload = JSON.stringify({ token: accessToken, provider: 'github' });
+	return callbackPage('Connexion GitHub', 'Connexion… vous pouvez fermer cet onglet.', [
+		`authorization:github:success:${payload}`,
+		{ source: 'bouffonsbio-oauth', type: 'bb-avatar', hash: gravatarHash, fallback: avatarFallback },
+	]);
+}
+
 function callbackError(message: string): Response {
-	const errPayload = { error: message };
-	const embedded = JSON.stringify(errPayload);
-	const html = `<!DOCTYPE html>
-<html lang="fr">
-<head><meta charset="utf-8"><title>Erreur</title></head>
-<body>
-<p>Échec de la connexion.</p>
-<script>
-(function () {
-  var errPayload = ${embedded};
-  function onMessage() {
-    window.opener.postMessage('authorization:github:error:' + JSON.stringify(errPayload), '*');
-    window.removeEventListener('message', onMessage);
-  }
-  window.addEventListener('message', onMessage, false);
-  window.opener.postMessage('authorizing:github', '*');
-})();
-</script>
-</body>
-</html>`;
-	return new Response(html, {
-		headers: { 'Content-Type': 'text/html; charset=utf-8' },
-	});
+	return callbackPage('Erreur', 'Échec de la connexion.', [
+		`authorization:github:error:${JSON.stringify({ error: message })}`,
+	]);
 }
 
 export default {
@@ -181,12 +196,16 @@ export default {
 			if (!code) {
 				return callbackError('Missing code');
 			}
+			const state = url.searchParams.get('state');
+			if (!state || state !== readCookie(request, STATE_COOKIE)) {
+				return callbackError('Connexion expirée, réessayez.');
+			}
 			try {
 				const redirectUri = `https://${url.hostname}/callback?provider=github`;
 				const token = await exchangeCode(code, redirectUri, env);
 				const { email, avatar_url } = await githubIdentityForAvatar(token);
 				const gravatarHash = email ? md5HexLowerEmail(email) : '';
-				return callbackHtml(token, { gravatarHash, avatarFallback: avatar_url });
+				return callbackSuccess(token, gravatarHash, avatar_url);
 			} catch (e) {
 				const msg = e instanceof Error ? e.message : 'Unknown error';
 				return callbackError(msg);

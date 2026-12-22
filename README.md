@@ -86,7 +86,7 @@ npm run deploy:oauth        # worker OAuth seul
    - **Homepage URL** : `https://bouffonsbios.org`  
    - **Authorization callback URL** :  
      `https://bouffonsbios-oauth.thomas-mosmant.workers.dev/callback?provider=github`  
-   - Scopes : `public_repo`, `user`, `user:email` (e-mails vérifiés → avatar Gravatar côté admin). Après changement de scopes, chaque éditeur doit se **reconnecter** une fois.
+   - Scopes : `public_repo`, `user:email` (e-mails vérifiés → avatar Gravatar côté admin). Après changement de scopes, chaque éditeur doit se **reconnecter** une fois.
 
 2. **Cloudflare** — worker **`bouffonsbios-oauth`** :
 
@@ -102,6 +102,14 @@ npm run deploy:oauth        # worker OAuth seul
 4. **Site + contenu** : après push sur `main`, Cloudflare rebuild depuis le dépôt distant — les changements non poussés ne partent pas en prod.
 
 Si l’URL du worker OAuth change, mettre à jour `ALLOWED_ORIGINS` dans `public/admin/decap-gravatar.js`.
+
+Le worker ne remet le jeton GitHub qu’aux adresses listées dans `ADMIN_ORIGINS` (`workers/decap-oauth/src/index.ts`). Si `/admin/` change de domaine, l’ajouter là et redéployer, sinon la connexion reste bloquée. En local, passer par `npm run cms:local`.
+
+Decap est chargé en version figée avec une empreinte (`public/admin/index.html`). Pour le mettre à jour, changer le numéro de version puis recalculer l’empreinte :
+
+```sh
+curl -s https://unpkg.com/decap-cms@VERSION/dist/decap-cms.js | openssl dgst -sha384 -binary | base64
+```
 
 Sans l’étape 2, `/auth` sur le worker OAuth répond **503** avec un message explicite.
 

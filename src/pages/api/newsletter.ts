@@ -7,6 +7,8 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 /** Caractères typiquement utilisés pour du HTML/JS, refusés dans e-mail et nom. */
 const TEXT_FORBIDDEN = /[\x00-\x1f<>"'`\\]/;
 const NAME_MAX = 120;
+/** Un nom et un e-mail tiennent largement dedans. */
+const BODY_MAX = 2048;
 /** Sources connues (formulaire) ; évite d’injecter du bruit arbitraire en base via ?source= */
 const SOURCE_ALLOW = new Set(['site', 'accueil']);
 
@@ -40,7 +42,10 @@ export const POST: APIRoute = async ({ request }) => {
 	let email: string;
 	let name: string;
 	try {
-		const body = await request.json();
+		if (Number(request.headers.get('Content-Length') ?? Infinity) > BODY_MAX) {
+			return json({ error: 'Requête trop volumineuse.' }, 413);
+		}
+		const body = (await request.json()) as { email?: unknown; name?: unknown } | null;
 		email = typeof body?.email === 'string' ? body.email.trim().toLowerCase() : '';
 		name = typeof body?.name === 'string' ? normalizeName(body.name) : '';
 	} catch {
@@ -71,19 +76,16 @@ export const POST: APIRoute = async ({ request }) => {
 	const source = SOURCE_ALLOW.has(rawSource) ? rawSource : 'site';
 
 	try {
-		const existing = await db.prepare('SELECT 1 AS x FROM subscribers WHERE email = ?').bind(email).first();
-		const alreadySubscribed = existing != null;
-
+		/**
+		 * Même réponse que l’adresse soit nouvelle ou déjà inscrite : sinon n’importe qui
+		 * pourrait savoir qui est abonné, ou changer le nom d’un abonné existant.
+		 */
 		await db
-			.prepare(
-				`INSERT INTO subscribers (email, name, source) VALUES (?, ?, ?)
-				 ON CONFLICT(email) DO UPDATE SET
-				   name = IIF(LENGTH(TRIM(excluded.name)) > 0, TRIM(excluded.name), subscribers.name)`,
-			)
+			.prepare('INSERT INTO subscribers (email, name, source) VALUES (?, ?, ?) ON CONFLICT(email) DO NOTHING')
 			.bind(email, name, source)
 			.run();
 
-		return json({ ok: true, alreadySubscribed });
+		return json({ ok: true });
 	} catch (err) {
 		console.error('[newsletter] DB error:', err);
 		return json({ error: 'Erreur serveur, réessayez dans quelques instants.' }, 500);
